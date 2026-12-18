@@ -1,0 +1,70 @@
+import XCTest
+
+/// Walks Mizan in the simulator: the three sections in English, adding an expense, ticking a task, the archive,
+/// then the same in Arabic after the language switch, and a restart that must keep the language and the changes.
+/// Each step is kept as a screenshot in the result bundle (.github/workflows/simulator-test.yml exports them).
+final class MizanUITests: XCTestCase {
+    let app = XCUIApplication()
+
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: app.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func button(_ label: String) -> XCUIElement {
+        let b = app.webViews.buttons[label].firstMatch
+        XCTAssertTrue(b.waitForExistence(timeout: 15), "button \(label)")
+        return b
+    }
+
+    private func text(_ value: String) -> Bool {
+        app.webViews.staticTexts[value].firstMatch.waitForExistence(timeout: 10)
+    }
+
+    func test1_EnglishThenArabic() {
+        app.launchArguments = ["--reset", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(text("Monthly Budget"), "the page loads in English")
+        XCTAssertTrue(text("10,500"), "net income of the sample budget")
+        shot("en-01-income")
+
+        button("Expenses").tap()
+        XCTAssertTrue(text("Groceries"))
+        shot("en-02-expenses")
+        button("+ Expense").tap()
+        XCTAssertTrue(text("New expense"), "a new expense row")
+        shot("en-03-expense-added")
+
+        button("Tasks").tap()
+        XCTAssertTrue(text("Car maintenance"))
+        button("Done").tap()
+        XCTAssertTrue(text("4,900"), "ticking Tyres (600) lowers the tasks remaining")
+        shot("en-04-tasks")
+
+        button("العربية").tap()
+        XCTAssertTrue(text("الميزانية الشهرية"), "the page switches to Arabic")
+        XCTAssertTrue(text("صيانة السيارة"), "the sample rows follow the language")
+        shot("ar-01-tasks")
+        button("المصروفات").tap()
+        XCTAssertTrue(text("المقاضي"))
+        shot("ar-02-expenses")
+        button("صافي الدخل").tap()
+        XCTAssertTrue(text("الراتب"))
+        shot("ar-03-income")
+
+        // A restart keeps the language and the changes (the shell's saved state).
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(text("الميزانية الشهرية"), "Arabic is kept after a restart")
+        button("المهام").tap()
+        XCTAssertTrue(text("4,900"), "the ticked task is kept after a restart")
+        shot("ar-04-after-restart")
+    }
+}

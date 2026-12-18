@@ -1,0 +1,41 @@
+# Mizan (ميزان) for iPhone and Android
+
+**A monthly budget that keeps your salary, expenses, transfers, bills, savings and yearly tasks on one page.**
+
+Mizan works fully in **English** or fully in **Arabic**: one tap on the language button switches every word, including the sample rows you have not renamed yet. No account, no cloud, no ads, no AI model: everything stays on your phone.
+
+## What it does
+
+- **Net income:** your salary plus any extra income.
+- **Savings:** the current surplus, an advance taken from savings, the monthly savings amount, what is left of your tasks, and your savings balance.
+- **Expenses:** net income minus monthly savings, split into rows with their source (the account they are paid from). The **margin** row is calculated for you: what is left after every other row. A daily row (such as daily spending) shows its amount per day and multiplies it by 30. Any row can take a different amount for this month only, keeping its base amount for the next.
+- **Transfers:** how the salary is split at the start of the month. A transfer whose source matches expense sources adds them up by itself; the savings transfer always carries the monthly savings.
+- **Bills:** the bills you pay by hand, with their source.
+- **Tasks:** this year's plans as groups (car maintenance, a trip, home essentials...) with a total, items you tick when done, an automatic margin, and where each group is paid from (savings, surplus or the expense margin). Completed groups go to the **archive**, and can be restored.
+- Colours for names, sources and amounts, drag to reorder, undo, and a **backup** you can save anywhere and **import** again.
+- It starts with a sample budget; rename or delete any row, or press **Start empty**.
+
+## Install
+
+**iPhone (from a Windows PC):** download [Downloadal](https://downloadal.pages.dev), the free tool for installing iOS apps from Windows, then download [`Mizan-unsigned.ipa`](https://github.com/ibnkabed/mizan-app/releases/latest/download/Mizan-unsigned.ipa): Downloadal picks it up from your Downloads folder, signs it with your own Apple Account (a free one is enough) and installs it. It needs iOS 16.4 or later. On a Mac, any sideloading tool can install the same IPA.
+
+**Android:** download `Mizan.apk` from the [latest release](https://github.com/ibnkabed/mizan-app/releases/latest) and open it on the phone (allow installing from your browser or file manager once). It needs Android 8 or later.
+
+## Privacy
+
+Mizan has no network access of its own and sends nothing anywhere. Your budget is saved inside the app on your phone; a backup file leaves the phone only when you save or share it yourself.
+
+## Build it yourself
+
+The app is one page in [`web/`](web) (HTML, CSS and JavaScript, no library), shown by a small native shell:
+
+- **iPhone:** [`ios/`](ios), SwiftUI and WKWebView, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `ios/project.yml`. GitHub Actions builds the unsigned IPA ([`build.yml`](.github/workflows/build.yml)) and runs the UI test in the iOS simulator ([`simulator-test.yml`](.github/workflows/simulator-test.yml)).
+- **Android:** [`android/`](android), Kotlin and WebView (Gradle). GitHub Actions builds it and runs the UI test in the Android emulator ([`android.yml`](.github/workflows/android.yml)).
+
+To try the page in a browser, open `web/index.html`; it then saves in the browser's own storage.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Copyright (c) 2026 IbnKabed

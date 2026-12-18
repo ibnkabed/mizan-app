@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1114">
+<title>Mizan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <button id="btnLang" class="lang-btn" type="button"></button>
+    <button id="btnUndo" class="undo-btn" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a7 7 0 1 1 0 14" transform="translate(0 -7)"/></svg>
+        <span data-i18n="undo"></span>
+    </button>
+    <div class="badge-row" aria-hidden="true">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+    </div>
+    <h1 data-i18n="title"></h1>
+    <p data-i18n="subtitle"></p>
+    <p><span id="monthLabel" contenteditable="plaintext-only" data-i18n-title="monthTitle"></span></p>
+</header>
+
+<main>
+    <section class="stats-strip" data-i18n-aria="summary">
+        <div class="stat-box"><b id="kIncome"></b><span data-i18n="kIncome"></span></div>
+        <div class="stat-box"><b id="kExp"></b><span data-i18n="kExp"></span></div>
+        <div class="stat-box"><b id="kMonthly"></b><span data-i18n="kMonthly"></span></div>
+        <div class="stat-box"><b id="kSavings"></b><span data-i18n="kSavings"></span></div>
+        <div class="stat-box"><b id="kTasksLeft"></b><span data-i18n="kTasksLeft"></span></div>
+        <div class="stat-box"><b id="kAfter"></b><span data-i18n="kAfter"></span></div>
+    </section>
+
+    <div class="layout">
+        <div class="col">
+            <section class="block" id="incomeBlock">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span data-i18n="incomeH"></span><span class="b-total" id="incomeTotal"></span></h3>
+                <div class="bdesc" data-i18n="incomeDesc"></div>
+                <div class="row color-field" id="salaryColorField">
+                    <button class="paint field-paint" type="button" data-field-paint="salary" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
+                    <span class="name" id="salaryName" contenteditable="plaintext-only"></span>
+                    <span class="amt" id="salaryAmt" contenteditable="plaintext-only"></span>
+                </div>
+                <div class="rows" id="extraRows"></div>
+                <button class="add" data-add="extra" data-i18n="addExtra"></button>
+                <div class="hint" data-i18n="extraHint"></div>
+            </section>
+
+            <section class="block" id="savingsBlock">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span data-i18n="savingsH"></span></h3>
+                <div class="bdesc" data-i18n="savingsDesc"></div>
+                <div class="row color-field" id="surplusColorField">
+                    <button class="paint field-paint" type="button" data-field-paint="surplus" data-i18n-title="paintAll"><span class="dot"></span></button>
+                    <span class="name" data-i18n="surplus"></span>
+                    <span class="tag-wrap">(<span class="tag" id="surplusSource" contenteditable="plaintext-only" data-i18n-ph="source"></span>)</span>
+                    <span class="amt" id="surplusAmt" contenteditable="plaintext-only"></span>
+                </div>
+                <div class="sv-divider"></div>
+                <div class="row color-field advance-field" id="advanceColorField">
+                    <button class="paint field-paint" type="button" data-field-paint="advance" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
+                    <span class="name" data-i18n="advance"></span>
+                    <span class="amt" id="advanceAmt" contenteditable="plaintext-only"></span>
+                </div>
+                <div class="sv-divider"></div>
+                <div class="row color-field" id="monthlySavingsColorField">
+                    <button class="paint field-paint" type="button" data-field-paint="monthlySavings" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
+                    <span class="name" data-i18n="monthlySavings"></span>
+                    <span class="amt" id="monthlySavingsAmt" contenteditable="plaintext-only"></span>
+                </div>
+                <div class="row color-field" id="tasksLeftColorField">
+                    <button class="paint field-paint" type="button" data-field-paint="tasksLeft" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
+                    <span class="name" data-i18n="kTasksLeft"></span>
+                    <span class="amt" id="svTasksLeft"></span>
+                </div>
+                <div class="total color-field" id="savingsColorField">
+                    <button class="paint field-paint" type="button" data-field-paint="savings" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
+                    <span class="t-label name" data-i18n="kSavings"></span>
+                    <span class="amt" id="savingsAmt" contenteditable="plaintext-only"></span>
+                </div>
+            </section>
+        </div>
+
+        <div class="col">
+            <section class="block" id="expensesBlock">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="expensesH"></span><span class="b-total" id="expTotal"></span></h3>
+                <div class="bdesc" data-i18n="expensesDesc"></div>
+                <div class="rows" id="expenseRows"></div>
+                <div class="row color-field" id="surplusUsedField" data-i18n-title="surplusUsedTitle">
+                    <button class="paint field-paint" type="button" data-field-paint="surplusUsed" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
+                    <span class="name" id="surplusUsedName" contenteditable="plaintext-only"></span>
+                    <span class="amt" id="surplusUsedAmt" contenteditable="plaintext-only">0</span>
+                </div>
+                <button class="add" data-add="expense" data-i18n="addExpense"></button>
+            </section>
+
+            <section class="block" id="transfersBlock">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg><span data-i18n="transfersH"></span></h3>
+                <div class="bdesc" data-i18n="transfersDesc"></div>
+                <div class="rows" id="transferRows"></div>
+                <button class="add" data-add="transfer" data-i18n="addTransfer"></button>
+            </section>
+
+            <section class="block" id="billsBlock">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg><span data-i18n="billsH"></span></h3>
+                <div class="bdesc" data-i18n="billsDesc"></div>
+                <div class="rows" id="paymentRows"></div>
+                <button class="add" data-add="payment" data-i18n="addPayment"></button>
+            </section>
+        </div>
+
+        <div class="col">
+            <section class="block" id="tasksBlock">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span data-i18n="tasksH"></span><span class="b-total" id="tasksLeft"></span></h3>
+                <div class="bdesc" data-i18n="tasksDesc"></div>
+                <div id="groupsWrap"></div>
+                <div class="task-actions">
+                    <button class="add" data-add="group" data-i18n="addGroup"></button>
+                    <button class="add" id="btnTaskArchive"><span data-i18n="archive"></span> (<span id="archiveCount">0</span>)</button>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<nav class="mobile-tabs" data-i18n-aria="tabsAria">
+    <button class="mobile-tab active" type="button" data-mobile-tab="0" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span data-i18n="tabIncome"></span>
+    </button>
+    <button class="mobile-tab" type="button" data-mobile-tab="1" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span data-i18n="tabExpenses"></span>
+    </button>
+    <button class="mobile-tab" type="button" data-mobile-tab="2" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span data-i18n="tabTasks"></span>
+    </button>
+</nav>
+
+<footer>
+    <span id="saveState"></span>
+    <button id="btnBackup"><span aria-hidden="true">▣</span><span data-i18n="backup"></span></button>
+    <button id="btnImport"><span aria-hidden="true">↑</span><span data-i18n="import"></span></button>
+    <button id="btnClear"><span aria-hidden="true">○</span><span data-i18n="clearAll"></span></button>
+    <span class="copyright">© 2026 IbnKabed</span>
+</footer>
+
+<dialog id="archiveDialog">
+    <div class="dialog-head"><h2 data-i18n="archiveTitle"></h2><p data-i18n="archiveText"></p></div>
+    <div class="dialog-body"><div class="archive-list" id="archiveList"></div></div>
+    <div class="dialog-actions"><button type="button" id="btnCloseArchive" data-i18n="close"></button></div>
+</dialog>
+
+<dialog id="confirmDialog">
+    <div class="dialog-head"><h2 id="confirmTitle"></h2><p id="confirmText"></p></div>
+    <div class="dialog-actions"><button type="button" id="confirmCancel" data-i18n="cancel"></button><button type="button" class="save" id="confirmOk"></button></div>
+</dialog>
+
+<div id="palette" hidden>
+    <div class="palette-targets" data-i18n-aria="paletteAria">
+        <button type="button" data-target="name" data-i18n="pName"></button>
+        <button type="button" data-target="source" data-i18n="pSource"></button>
+        <button type="button" data-target="amount" class="active" data-i18n="pAmount"></button>
+        <button type="button" data-target="unit" hidden data-i18n="pUnit"></button>
+        <button type="button" data-target="all" data-i18n="pAll"></button>
+    </div>
+    <div class="palette-actions" id="paletteActions" hidden>
+        <button type="button" data-action="override"></button>
+    </div>
+    <div class="palette-colors" data-i18n-aria="colorsAria">
+        <button type="button" data-c="#96b8a3" style="background:#96b8a3" data-i18n-title="cGreen"></button>
+        <button type="button" data-c="#cf7f86" style="background:#cf7f86" data-i18n-title="cRed"></button>
+        <button type="button" data-c="#b09a77" style="background:#b09a77" data-i18n-title="cSand"></button>
+        <button type="button" data-c="#7fa6d6" style="background:#7fa6d6" data-i18n-title="cBlue"></button>
+        <button type="button" data-c="#a58bc6" style="background:#a58bc6" data-i18n-title="cViolet"></button>
+        <button type="button" data-c="#9ba6a1" style="background:#9ba6a1" data-i18n-title="cGrey"></button>
+        <button type="button" data-c="#ffffff" style="background:#ffffff;border-color:rgba(0,0,0,.35)" data-i18n-title="cWhite"></button>
+        <button type="button" data-c="" class="clear" data-i18n-title="cClear">✕</button>
+    </div>
+</div>
+
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>

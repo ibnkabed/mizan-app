@@ -1,0 +1,80 @@
+# Mizan (no AI model): builds the unsigned iPhone IPA (installed with Downloadal). A pushed tag v* attaches it to a Release.
+name: Build Mizan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  iphone-app:
+    name: Build the unsigned iPhone IPA
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build for a physical iPhone without signing
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project ios/Mizan.xcodeproj \
+            -scheme Mizan \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ios/build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY='' \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          app_path="ios/build/Build/Products/Release-iphoneos/Mizan.app"
+          test -d "$app_path"
+          mkdir -p artifact/Payload
+          ditto "$app_path" "artifact/Payload/Mizan.app"
+          cd artifact
+          /usr/bin/zip -qry Mizan-unsigned.ipa Payload
+          shasum -a 256 Mizan-unsigned.ipa > Mizan-unsigned.ipa.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mizan-unsigned-IPA
+          path: |
+            artifact/Mizan-unsigned.ipa
+            artifact/Mizan-unsigned.ipa.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Attach the app to the release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [iphone-app]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifact
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifact/Mizan-unsigned.ipa
+            artifact/Mizan-unsigned.ipa.sha256
