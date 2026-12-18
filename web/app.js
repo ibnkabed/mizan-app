@@ -896,7 +896,7 @@
                 }
             });
             gEl.querySelector('[data-gadd]').addEventListener('click', () => {
-                g.items.push({ id: uid(), name: t('newItem'), amount: 0, done: false });
+                g.items.push({ id: uid(), nameKey: 'newItem', name: '', amount: 0, done: false });
                 renderGroups(); recompute(); save();
             });
             gEl.querySelectorAll('.rows .row').forEach(rowEl => {
@@ -951,16 +951,16 @@
     /* ===== Add buttons ===== */
     document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => {
         const k = btn.dataset.add;
-        if (k === 'extra') { S.extras.push({ id: uid(), name: t('newIncome'), tag: '', amount: 0 }); renderExtras(); }
+        if (k === 'extra') { S.extras.push({ id: uid(), nameKey: 'newIncome', name: '', tag: '', amount: 0 }); renderExtras(); }
         if (k === 'expense') {
             const at = S.expenses.findIndex(isMonthlyMargin);
-            const e = { id: uid(), name: t('newExpense'), tag: '', amount: 0 };
+            const e = { id: uid(), nameKey: 'newExpense', name: '', tag: '', amount: 0 };
             if (at < 0) S.expenses.push(e); else S.expenses.splice(at, 0, e);
             renderExpenses();
         }
-        if (k === 'transfer') { S.transfers.push({ id: uid(), name: t('newTransfer'), tag: '', amount: 0 }); renderTransfers(); }
-        if (k === 'payment') { S.payments.push({ id: uid(), name: t('newPayment'), tag: '' }); renderPayments(); }
-        if (k === 'group') { S.groups.push({ id: uid(), name: t('newGroup'), sourceLabel: 'savings', total: 0, collapsed: false, items: [{ id: uid(), name: t('newItem'), amount: 0, done: false }] }); renderGroups(); }
+        if (k === 'transfer') { S.transfers.push({ id: uid(), nameKey: 'newTransfer', name: '', tag: '', amount: 0 }); renderTransfers(); }
+        if (k === 'payment') { S.payments.push({ id: uid(), nameKey: 'newPayment', name: '', tag: '' }); renderPayments(); }
+        if (k === 'group') { S.groups.push({ id: uid(), nameKey: 'newGroup', name: '', sourceLabel: 'savings', total: 0, collapsed: false, items: [{ id: uid(), nameKey: 'newItem', name: '', amount: 0, done: false }] }); renderGroups(); }
         recompute(); save();
     }));
 

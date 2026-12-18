@@ -90,9 +90,13 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        setContentView(web)
-        // The page keeps clear of the status bar and the navigation bar.
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
+        // A WebView ignores its own padding, so a frame around it keeps the page clear of the status bar and the navigation bar.
+        val root = android.widget.FrameLayout(this).apply {
+            setBackgroundColor(android.graphics.Color.parseColor("#0b1114"))
+            addView(web, android.widget.FrameLayout.LayoutParams(-1, -1))
+        }
+        setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
