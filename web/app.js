@@ -39,7 +39,7 @@
             paintAll: 'Choose the colour of the name, source or amount', paintNameAmount: 'Choose the colour of the name or amount',
             computedMargin: 'Calculated: expenses minus all other rows',
             computedTaskMargin: 'Calculated: the group total minus its items — tick “done” to show what is left',
-            savingsLinked: 'Linked to monthly savings, plus the expenses whose source is “{tag}” — change the source to change it',
+            savingsLinked: 'The first transfer: monthly savings, plus ▼ from the support row and the expenses whose source is “{tag}”',
             linked: 'Calculated: the sum of the expenses whose source is “{tag}” — change the source to change it',
             baseAmount: 'Base amount (reference)', monthAmount: "This month's amount", del: 'Delete', changeColour: 'Change colour',
             dragOverride: 'Drag to reorder — tap to colour or change the amount',
@@ -97,7 +97,7 @@
             paintAll: 'اختر لون الاسم أو المصدر أو المبلغ', paintNameAmount: 'اختر لون الاسم أو المبلغ',
             computedMargin: 'يُحسب تلقائيًا: قيمة المصروفات ناقص مجموع البنود',
             computedTaskMargin: 'يُحسب تلقائيًا: مجموع المهمة ناقص بنودها — حدِّد «تم» لإظهار المتبقي',
-            savingsLinked: 'مربوط بقيمة الادخار الشهري، ويضاف إليها المصروفات التي مصدرها «{tag}» — عدّل المصدر لتغييره',
+            savingsLinked: 'أول حوالة: قيمة الادخار الشهري، ويضاف إليها ▼ من خانة الدعم والمصروفات التي مصدرها «{tag}»',
             linked: 'يُحسب تلقائيًا: مجموع بنود المصروفات التي مصدرها «{tag}» — عدّل المصدر لتغييره',
             baseAmount: 'المبلغ الأساسي (مرجع)', monthAmount: 'مبلغ هذا الشهر', del: 'حذف', changeColour: 'تغيير اللون',
             dragOverride: 'اسحب لإعادة الترتيب — اضغط للتلوين أو تعديل القيمة',
@@ -177,11 +177,8 @@
     function normName(s) { return String(s || '').replace(/ـ/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
     const MARGIN_NAMES = ['هامش', 'الهامش', 'هامش المهمة', 'هامش المهام', 'margin', 'task margin'];
     function isMarginName(name) { return MARGIN_NAMES.includes(normName(name)); }
-    function isSavingsTransferName(name) {
-        const value = normName(name);
-        return ['لـ الادخار', 'للادخار', 'حساب الادخار', 'حوالة الادخار', 'الادخار', 'to savings', 'savings'].some(a => value === normName(a));
-    }
-    function isSavingsTransfer(item) { return !!(item && (item.kind === 'savingsTransfer' || isSavingsTransferName(nameOf(item)))); }
+    /* The first transfer row is always the one linked to monthly savings and to ▼ in the support row. */
+    function isSavingsTransfer(item) { return !!item && !!S && Array.isArray(S.transfers) && S.transfers[0] === item; }
 
     /* ===== Sample data (every row can be renamed or deleted) ===== */
     function defaults() {
@@ -323,8 +320,7 @@
             if (typeof g.total !== 'number') g.total = g.items.reduce((sum, i) => sum + (i.amount || 0), 0);
         });
         const transfers = s.transfers;
-        const savingsTransfer = transfers.find(x => x && x.kind === 'savingsTransfer') || transfers.find(x => x && isSavingsTransferName(nameOf(x)));
-        transfers.forEach(x => { delete x.link; if (x === savingsTransfer) x.kind = 'savingsTransfer'; else if (x.kind === 'savingsTransfer') delete x.kind; });
+        transfers.forEach((x, i) => { delete x.link; if (i > 0 && x.kind === 'savingsTransfer') delete x.kind; });
         let margin = s.expenses.find(e => e.kind === 'monthlyMargin') || s.expenses.find(e => isMarginName(nameOf(e)));
         if (!margin) {
             margin = { id: uid(), nameKey: 'margin', name: '', amount: 0, nameColor: '#93a7bd', amountColor: '#93a7bd' };
@@ -484,15 +480,29 @@
     }
     /* The row's amount for this month: the month's own value if set, else the base amount. */
     const effAmount = item => (item && item.override != null) ? item.override : ((item && item.amount) || 0);
-    /* A transfer equals the sum of the expenses with the same source; the savings transfer adds monthly savings.
-       With no match the transfer stays manual. */
-    function transferComputed(x) {
-        if (!x) return null;
+    /* A transfer equals the sum of the expenses with the same source, else it stays manual.
+       The first transfer always adds monthly savings and ▼ of the support row. A manual row that becomes first
+       keeps its own amount in manualBase and gets it back when it leaves the first place;
+       kind 'savingsTransfer' marks a first row whose amount was computed, so it is never kept as manual. */
+    function transferTagTotal(x) {
         const tag = normName(tagOf(x));
-        const matching = tag ? S.expenses.filter(e => !isMonthlyMargin(e) && normName(tagOf(e)) === tag) : [];
-        if (isSavingsTransfer(x)) return roundMoney((S.monthlySavings || 0) + matching.reduce((sum, e) => sum + effAmount(e), 0));
+        if (!tag) return null;
+        const matching = S.expenses.filter(e => !isMonthlyMargin(e) && normName(tagOf(e)) === tag);
         if (!matching.length) return null;
         return roundMoney(matching.reduce((sum, e) => sum + effAmount(e), 0));
+    }
+    function transferComputed(x) {
+        if (!x) return null;
+        const tagged = transferTagTotal(x);
+        if (!isSavingsTransfer(x)) {
+            delete x.kind;
+            if (tagged != null) return tagged;
+            if (x.manualBase != null) { x.amount = x.manualBase; delete x.manualBase; }
+            return null;
+        }
+        if (tagged == null && x.manualBase == null && x.kind !== 'savingsTransfer') x.manualBase = x.amount || 0;
+        x.kind = 'savingsTransfer';
+        return roundMoney((S.monthlySavings || 0) + (tagged || 0) + usedFlowTotals().down);
     }
     function syncTransfers() { S.transfers.forEach(x => { const v = transferComputed(x); if (v != null) x.amount = v; }); }
     const calculatedExpenseValue = () => (S.salary || 0) + S.extras.reduce((sum, i) => sum + (i.amount || 0), 0) - (S.monthlySavings || 0);
