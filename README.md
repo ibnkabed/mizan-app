@@ -27,6 +27,8 @@ Mizan works fully in **English** or fully in **Arabic**: one tap on the language
 
 Mizan has no network access of its own and sends nothing anywhere. Your budget is saved inside the app on your phone; a backup file leaves the phone only when you save or share it yourself.
 
+The full policy, in English and Arabic: [PRIVACY.md](PRIVACY.md).
+
 ## Build it yourself
 
 The app is one page in [`web/`](web) (HTML, CSS and JavaScript, no library), shown by a small native shell:
