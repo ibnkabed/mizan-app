@@ -4,6 +4,8 @@
 
 Mizan works fully in **English** or fully in **Arabic**: one tap on the language button switches every word, including the sample rows you have not renamed yet. No account, no cloud, no ads, no AI model: everything stays on your phone.
 
+[![Watch the Mizan demo](docs/demo.gif)](https://youtu.be/j8AMs0rH7Hw)
+
 ## What it does
 
 - **Net income:** your salary plus any extra income.
