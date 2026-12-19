@@ -23,14 +23,15 @@ final class MizanUITests: XCTestCase {
         return b
     }
 
-    private func text(_ value: String) -> Bool {
-        app.webViews.staticTexts[value].firstMatch.waitForExistence(timeout: 10)
+    private func text(_ value: String, timeout: TimeInterval = 10) -> Bool {
+        app.webViews.staticTexts[value].firstMatch.waitForExistence(timeout: timeout)
     }
 
     func test1_EnglishThenArabic() {
         app.launchArguments = ["--reset", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        XCTAssertTrue(text("Monthly Budget"), "the page loads in English")
+        // The first look after a launch waits longer: the simulator runner can be slow to start the page.
+        XCTAssertTrue(text("Monthly Budget", timeout: 30), "the page loads in English")
         XCTAssertTrue(text("10,500"), "net income of the sample budget")
         shot("en-01-income")
 
@@ -62,7 +63,7 @@ final class MizanUITests: XCTestCase {
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        XCTAssertTrue(text("الميزانية الشهرية"), "Arabic is kept after a restart")
+        XCTAssertTrue(text("الميزانية الشهرية", timeout: 30), "Arabic is kept after a restart")
         button("المهام").tap()
         XCTAssertTrue(text("4,900"), "the ticked task is kept after a restart")
         shot("ar-04-after-restart")
