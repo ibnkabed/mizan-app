@@ -71,7 +71,7 @@ final class MizanUITests: XCTestCase {
 
     /// The app video's screens, taken here so every build has fresh ones (the workflow names them video-<scene>.png).
     func test2_VideoScenes() {
-        for scene in ["income", "savings", "savings-add", "expenses", "support", "transfers", "tasks", "ar-income", "ar-savings", "ar-expenses"] {
+        for scene in ["income", "savings", "savings-add", "expenses", "support", "transfers", "tasks", "ar-income", "ar-savings", "ar-expenses", "ar-support", "ar-transfers", "ar-tasks"] {
             app.terminate()
             app.launchArguments = ["--reset", "--demo", scene, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
             app.launch()

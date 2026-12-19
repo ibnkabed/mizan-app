@@ -4,3 +4,6 @@ ios/build/
 .DS_Store
 /backups/
 /exports/
+
+# AppGallery store images, made locally from the test screenshots
+android/store/

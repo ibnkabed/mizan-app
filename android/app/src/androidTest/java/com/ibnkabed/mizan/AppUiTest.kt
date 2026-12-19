@@ -99,7 +99,7 @@ class AppUiTest {
     fun videoScenes() {
         val s = start(reset = true)
         waitFor(s, "10,500")
-        for (scene in listOf("income", "savings", "savings-add", "expenses", "support", "transfers", "tasks", "ar-income", "ar-savings", "ar-expenses")) {
+        for (scene in listOf("income", "savings", "savings-add", "expenses", "support", "transfers", "tasks", "ar-income", "ar-savings", "ar-expenses", "ar-support", "ar-transfers", "ar-tasks")) {
             assertEquals("scene $scene", "true", js(s, "window.mizanDemo(${quote(scene)})"))
             Thread.sleep(800)
             shot("video-$scene")
