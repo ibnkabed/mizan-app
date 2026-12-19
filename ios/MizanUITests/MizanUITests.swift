@@ -68,4 +68,16 @@ final class MizanUITests: XCTestCase {
         XCTAssertTrue(text("4,900"), "the ticked task is kept after a restart")
         shot("ar-04-after-restart")
     }
+
+    /// The app video's screens, taken here so every build has fresh ones (the workflow names them video-<scene>.png).
+    func test2_VideoScenes() {
+        for scene in ["income", "savings", "savings-add", "expenses", "support", "transfers", "tasks", "ar-income", "ar-savings", "ar-expenses"] {
+            app.terminate()
+            app.launchArguments = ["--reset", "--demo", scene, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            app.launch()
+            XCTAssertTrue(text(scene.hasPrefix("ar-") ? "الميزانية الشهرية" : "Monthly Budget", timeout: 30), "scene \(scene)")
+            Thread.sleep(forTimeInterval: 1.5)
+            shot("video-\(scene)")
+        }
+    }
 }

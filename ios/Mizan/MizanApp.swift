@@ -67,6 +67,12 @@ struct BudgetWebView: UIViewRepresentable {
         let controller = WKUserContentController()
         // The saved state is there before the page's script runs.
         controller.addUserScript(store.savedStateScript())
+        // The UI tests' video scenes: `--demo <scene>` shows a filled sample budget at one place (nothing is saved).
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "--demo"), i + 1 < args.count,
+           let scene = try? String(data: JSONEncoder().encode(args[i + 1]), encoding: .utf8) {
+            controller.addUserScript(WKUserScript(source: "window.MIZAN_DEMO = \(scene);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         controller.add(context.coordinator, name: "mizan")
         config.userContentController = controller
         config.websiteDataStore = .nonPersistent()

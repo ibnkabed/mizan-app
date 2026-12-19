@@ -59,6 +59,17 @@ jobs:
           echo "---- results"
           grep -E "Test Case .*(passed|failed)|error:" out/test.log | sed 's/^.*Test Case/Test Case/' | head -80
           xcrun xcresulttool export attachments --path out/results.xcresult --output-path out/screens || true
+          # Name each screenshot after its step (manifest.json maps the exported files to the names the test gave).
+          python3 - <<'PY' || true
+          import json, os
+          d = "out/screens"
+          for test in json.load(open(os.path.join(d, "manifest.json"))):
+              for a in test.get("attachments", []):
+                  name = a.get("suggestedHumanReadableName", "").split("_0_")[0]
+                  src = os.path.join(d, a.get("exportedFileName", ""))
+                  if name and os.path.exists(src):
+                      os.rename(src, os.path.join(d, name + os.path.splitext(src)[1]))
+          PY
           ls out/screens | head -80
           exit $code
 

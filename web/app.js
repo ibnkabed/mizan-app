@@ -335,6 +335,7 @@
         return s;
     }
 
+    let demoMode = false; // the video scenes show a sample budget and never save it
     let S = (saved && saved.state && Array.isArray(saved.state.expenses)) ? saved.state : defaults();
     normalize(S);
 
@@ -387,6 +388,7 @@
     /* ===== Saving ===== */
     let saveTimer;
     function persist() {
+        if (demoMode) return;
         S.updatedAt = new Date().toISOString();
         const text = JSON.stringify({ kind: 'mizan-state', version: 1, lang: LANG, state: S });
         try { localStorage.setItem(KEY, text); localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
@@ -1275,8 +1277,47 @@
 
     document.querySelectorAll('.amt[contenteditable]').forEach(el => { el.setAttribute('inputmode', 'decimal'); el.setAttribute('enterkeyhint', 'done'); });
 
+    /* ===== Video scenes =====
+       The simulator and emulator tests call mizanDemo('<scene>') (or the shells set MIZAN_DEMO) to show a filled sample
+       budget at one place, and keep each as a screenshot for the app's video. Nothing is saved while it shows. */
+    const DEMO_SCENES = { income: [0, ''], savings: [0, 'savingsBlock'], 'savings-add': [0, 'savingsBlock'], expenses: [1, 'expensesBlock'],
+        support: [1, 'surplusUsedField'], transfers: [1, 'transfersBlock'], tasks: [2, ''] };
+    function mizanDemo(scene) {
+        const ar = String(scene).startsWith('ar-'), key = ar ? String(scene).slice(3) : String(scene), place = DEMO_SCENES[key];
+        if (!place) return false;
+        demoMode = true;
+        LANG = ar ? 'ar' : 'en';
+        S = defaults();
+        S.surplus = 1200;
+        S.surplusSource = ar ? 'الاحتياطي' : 'Reserve';
+        S.savingsRows = [{ id: 'demoBonus', name: ar ? 'مكافأة نهاية العام' : 'Year-end bonus', tag: ar ? 'العمل' : 'Work', amount: 800 }];
+        S.savingsLayout[0].push('demoBonus');
+        S.usedFlow = { upOn: true, up: 300, downOn: true, down: 500 };
+        S.groups[0].items[0].done = true;
+        S.groups[1].collapsed = false;
+        S.groups[1].items[1].done = true;
+        normalize(S);
+        applyLang();
+        renderAll();
+        // The tab switch without showTab's smooth scroll, which would land after the scroll below.
+        columns.forEach((col, i) => col.classList.toggle('mobile-active', i === place[0]));
+        tabs.forEach((tab, i) => { tab.classList.toggle('active', i === place[0]); tab.setAttribute('aria-selected', String(i === place[0])); });
+        scrollTo({ top: 0, behavior: 'instant' });
+        if (key === 'savings-add') $('svPick').hidden = false;
+        const el = place[1] && $(place[1]);
+        if (el) {
+            const strip = document.querySelector('.stats-strip');
+            const sticky = strip && getComputedStyle(strip).position === 'sticky' ? strip.offsetHeight : 0;
+            const lift = key === 'support' ? Math.round(innerHeight * 0.55) : 14;
+            scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - sticky - lift), behavior: 'instant' });
+        }
+        return true;
+    }
+    window.mizanDemo = mizanDemo;
+
     applyLang();
     renderAll();
     resetUndo();
-    if (!saved) persist();
+    if (window.MIZAN_DEMO) mizanDemo(window.MIZAN_DEMO);
+    else if (!saved) persist();
 })();
