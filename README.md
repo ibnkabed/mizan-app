@@ -7,8 +7,8 @@ Mizan works fully in **English** or fully in **Arabic**: one tap on the language
 ## What it does
 
 - **Net income:** your salary plus any extra income.
-- **Savings:** the current surplus, an advance taken from savings, the monthly savings amount, what is left of your tasks, and your savings balance.
-- **Expenses:** net income minus monthly savings, split into rows with their source (the account they are paid from). The **margin** row is calculated for you: what is left after every other row. A daily row (such as daily spending) shows its amount per day and multiplies it by 30. Any row can take a different amount for this month only, keeping its base amount for the next.
+- **Savings:** four parts: the surplus, an advance taken from savings, the monthly savings with what is left of your tasks, and your savings balance. Add your own rows to any part with **+ Savings row**, move a row to another part by dragging its dot, and remove rows you don't need (a part always keeps one). Rows you add to the surplus part count toward the surplus.
+- **Expenses:** net income minus monthly savings, split into rows with their source (the account they are paid from). The **margin** row is calculated for you: what is left after every other row. The **Support** row under the expenses shows your whole surplus and links it to the rest of the budget: **▲** moves part of it to the expense margin, **▼** adds part of it to your savings balance, and what stays is the **emergency balance** at the top. Any row can take a different amount for this month only, keeping its base amount for the next.
 - **Transfers:** how the salary is split at the start of the month. A transfer whose source matches expense sources adds them up by itself; the savings transfer always carries the monthly savings.
 - **Bills:** the bills you pay by hand, with their source.
 - **Tasks:** this year's plans as groups (car maintenance, a trip, home essentials...) with a total, items you tick when done, an automatic margin, and where each group is paid from (savings, surplus or the expense margin). Completed groups go to the **archive**, and can be restored.

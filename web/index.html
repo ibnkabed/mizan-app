@@ -52,19 +52,24 @@
             <section class="block" id="savingsBlock">
                 <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span data-i18n="savingsH"></span></h3>
                 <div class="bdesc" data-i18n="savingsDesc"></div>
+                <div class="sv-sec" data-sec="0">
                 <div class="row color-field" id="surplusColorField">
                     <button class="paint field-paint" type="button" data-field-paint="surplus" data-i18n-title="paintAll"><span class="dot"></span></button>
                     <span class="name" data-i18n="surplus"></span>
                     <span class="tag-wrap">(<span class="tag" id="surplusSource" contenteditable="plaintext-only" data-i18n-ph="source"></span>)</span>
                     <span class="amt" id="surplusAmt" contenteditable="plaintext-only"></span>
                 </div>
+                </div>
                 <div class="sv-divider"></div>
+                <div class="sv-sec" data-sec="1">
                 <div class="row color-field advance-field" id="advanceColorField">
                     <button class="paint field-paint" type="button" data-field-paint="advance" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
                     <span class="name" data-i18n="advance"></span>
                     <span class="amt" id="advanceAmt" contenteditable="plaintext-only"></span>
                 </div>
+                </div>
                 <div class="sv-divider"></div>
+                <div class="sv-sec" data-sec="2">
                 <div class="row color-field" id="monthlySavingsColorField">
                     <button class="paint field-paint" type="button" data-field-paint="monthlySavings" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
                     <span class="name" data-i18n="monthlySavings"></span>
@@ -75,11 +80,17 @@
                     <span class="name" data-i18n="kTasksLeft"></span>
                     <span class="amt" id="svTasksLeft"></span>
                 </div>
+                </div>
+                <div class="sv-sec" data-sec="3">
                 <div class="total color-field" id="savingsColorField">
                     <button class="paint field-paint" type="button" data-field-paint="savings" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
                     <span class="t-label name" data-i18n="kSavings"></span>
                     <span class="amt" id="savingsAmt" contenteditable="plaintext-only"></span>
                 </div>
+                </div>
+                <button class="add" id="btnAddSaving" type="button" data-i18n="addSaving"></button>
+                <div id="svHidden" hidden></div>
+                <div class="sv-pick" id="svPick" hidden></div>
             </section>
         </div>
 
@@ -91,7 +102,8 @@
                 <div class="row color-field" id="surplusUsedField" data-i18n-title="surplusUsedTitle">
                     <button class="paint field-paint" type="button" data-field-paint="surplusUsed" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
                     <span class="name" id="surplusUsedName" contenteditable="plaintext-only"></span>
-                    <span class="amt" id="surplusUsedAmt" contenteditable="plaintext-only">0</span>
+                    <span class="flow-wrap" id="usedFlow"></span>
+                    <span class="amt" id="surplusUsedAmt">0</span>
                 </div>
                 <button class="add" data-add="expense" data-i18n="addExpense"></button>
             </section>

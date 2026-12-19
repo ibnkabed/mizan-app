@@ -18,8 +18,10 @@
             extraHint: 'Extra income here counts toward net income',
             savingsH: 'Savings', savingsDesc: 'Savings, tasks and surplus', surplus: 'Current surplus', source: 'Source',
             advance: 'Advance from savings', monthlySavings: 'Monthly savings',
-            expensesH: 'Expenses', expensesDesc: 'Net income minus monthly savings', surplusUsed: 'Used from surplus',
-            surplusUsedTitle: 'A manual amount taken from the current surplus and added to the margin', addExpense: '+ Expense',
+            expensesH: 'Expenses', expensesDesc: 'Net income minus monthly savings', surplusUsed: 'Support',
+            surplusUsedTitle: 'The whole surplus: ▲ moves part of it to the expense margin, ▼ to savings; what is left is the emergency balance at the top',
+            flowUp: 'From the surplus to the expense margin', flowDown: 'From the surplus to your savings',
+            addSaving: '+ Savings row', newSavingRow: 'New row', secSurplus: 'Surplus', secAdvance: 'Advance', secMonthly: 'Monthly savings', secBalance: 'Savings balance', removeRow: 'Remove', addExpense: '+ Expense',
             transfersH: 'Transfers', transfersDesc: 'Splitting the salary at the start of the month', addTransfer: '+ Transfer',
             billsH: 'Bills', billsDesc: 'Bills you pay by hand', addPayment: '+ Payment',
             tasksH: 'Tasks', tasksDesc: "All of this year's tasks", addGroup: '+ New group', archive: 'Archive',
@@ -74,8 +76,10 @@
             extraHint: 'الدخل الإضافي هنا يدخل ضمن صافي الدخل',
             savingsH: 'الادخار', savingsDesc: 'الادخار والمهام والفائض', surplus: 'الفائض الحالي', source: 'المصدر',
             advance: 'سلفة من الادخار', monthlySavings: 'قيمة الادخار الشهري',
-            expensesH: 'المصروفات', expensesDesc: 'صافي الدخل ناقص قيمة الادخار الشهري', surplusUsed: 'المستخدم من الفائض',
-            surplusUsedTitle: 'مبلغ يدوي يُستخدم من الفائض الحالي ويُضاف إلى الهامش', addExpense: '+ مصروف',
+            expensesH: 'المصروفات', expensesDesc: 'صافي الدخل ناقص قيمة الادخار الشهري', surplusUsed: 'الدعم',
+            surplusUsedTitle: 'مجموع الفائض: ▲ ينقل منه إلى هامش المصروفات، و▼ إلى الادخار، والمتبقي هو رصيد الطوارئ في الأعلى',
+            flowUp: 'من الفائض إلى هامش المصروفات', flowDown: 'من الفائض إلى الادخار',
+            addSaving: '+ خانة ادخار', newSavingRow: 'خانة جديدة', secSurplus: 'الفائض', secAdvance: 'السلفة', secMonthly: 'الادخار الشهري', secBalance: 'رصيد الادخار', removeRow: 'حذف', addExpense: '+ مصروف',
             transfersH: 'الحوالات', transfersDesc: 'توزيع الراتب أول الشهر', addTransfer: '+ حوالة',
             billsH: 'الفواتير', billsDesc: 'جميع الفواتير التي تتطلب الدفع يدويًا', addPayment: '+ دفعة',
             tasksH: 'المهام', tasksDesc: 'جميع مهام السنة الحالية', addGroup: '+ مجموعة جديدة', archive: 'الأرشيف',
@@ -190,7 +194,7 @@
             monthlySavings: 2000,
             extras: [row('dSide', 'dMain', 500)],
             expenses: [
-                row('dDaily', 'dMain', 3000, { unit: 'daily' }),
+                row('dDaily', 'dMain', 3000),
                 row('dGroceries', 'dMain', 1500),
                 row('dRent', 'dTransfer', 2000),
                 row('dElectricity', 'dBills', 300),
@@ -227,11 +231,48 @@
             surplus: 0,
             surplusSource: '',
             advance: 0,
-            surplusUsed: 0,
+            usedFlow: {},
+            savingsRows: [],
+            savingsLayout: defaultSavingsLayout(),
+            savingsHidden: [],
             surplusUsedName: '',
             fieldColors: { salary: {}, monthlySavings: {}, savings: {}, tasksLeft: {}, surplus: {}, advance: {}, surplusUsed: {} },
+            usedFlowV2: true,
             taskArchive: []
         };
+    }
+
+    /* The savings section: four parts, fixed rows and rows the user adds, moved between parts by dragging their dot. */
+    const SV_STATIC = { surplus: 'surplusColorField', advance: 'advanceColorField', monthlySavings: 'monthlySavingsColorField', tasksLeft: 'tasksLeftColorField', savings: 'savingsColorField' };
+    function defaultSavingsLayout() { return [['surplus'], ['advance'], ['monthlySavings', 'tasksLeft'], ['savings']]; }
+    function normalizeSavingsSection(s) {
+        if (!Array.isArray(s.savingsHidden)) s.savingsHidden = [];
+        if (!Array.isArray(s.savingsRows)) s.savingsRows = [];
+        s.savingsRows = s.savingsRows.filter(r => r && typeof r.id === 'string');
+        s.savingsRows.forEach(r => {
+            if (typeof r.name !== 'string') r.name = '';
+            if (typeof r.tag !== 'string') r.tag = '';
+            r.amount = Math.max(0, Number(r.amount) || 0);
+        });
+        if (!s.usedFlow || typeof s.usedFlow !== 'object' || Array.isArray(s.usedFlow)) s.usedFlow = {};
+        /* the old «used from surplus» amount becomes the ▲ amount, once */
+        if (!s.usedFlowV2) {
+            const old = Math.max(0, Number(s.surplusUsed) || 0);
+            if (old > 0 && !s.usedFlow.upOn) { s.usedFlow.upOn = true; s.usedFlow.up = old; }
+            s.usedFlowV2 = true;
+        }
+        delete s.surplusUsed;
+        const valid = new Set([...Object.keys(SV_STATIC), ...s.savingsRows.map(r => r.id)]);
+        const seen = new Set();
+        const layout = [0, 1, 2, 3].map(i => {
+            const src = Array.isArray(s.savingsLayout) && Array.isArray(s.savingsLayout[i]) ? s.savingsLayout[i] : [];
+            return src.filter(k => valid.has(k) && !seen.has(k) && seen.add(k));
+        });
+        const hidden = new Set(s.savingsHidden);
+        defaultSavingsLayout().forEach((keys, i) => keys.forEach(k => { if (!seen.has(k) && !hidden.has(k)) { layout[i].push(k); seen.add(k); } }));
+        s.savingsHidden = [...hidden].filter(k => SV_STATIC[k] && !seen.has(k));
+        s.savingsRows.forEach(r => { if (!seen.has(r.id)) { layout[0].push(r.id); seen.add(r.id); } });
+        s.savingsLayout = layout;
     }
 
     function emptyState() {
@@ -262,7 +303,8 @@
         ['salary', 'monthlySavings', 'savings', 'tasksLeft', 'surplus', 'advance', 'surplusUsed'].forEach(k => {
             if (!s.fieldColors[k] || typeof s.fieldColors[k] !== 'object') s.fieldColors[k] = {};
         });
-        s.surplusUsed = Math.min(num(s.surplusUsed), s.surplus);
+        if (['المستخدم من الفائض', 'الدعم', 'used from surplus', 'support'].includes(normName(s.surplusUsedName))) s.surplusUsedName = '';
+        normalizeSavingsSection(s);
         const rows = [...s.extras, ...s.expenses, ...s.transfers, ...s.payments];
         rows.forEach(o => {
             if (!o.id) o.id = uid();
@@ -292,8 +334,6 @@
         margin.nameKey = 'margin';
         delete margin.tag; delete margin.tagKey; delete margin.sourceColor;
         s.expenses = s.expenses.filter(e => e !== margin).concat(margin);
-        /* the original budget's daily rows become daily-unit rows */
-        s.expenses.forEach(e => { if (!e.unit && ['مصروفاتي', 'المصروف اليومي', 'daily spending'].includes(normName(nameOf(e)))) e.unit = 'daily'; });
         delete s.sahm; delete s.sahmSource; delete s.sanabel; delete s.sanabelSource; delete s.manualIndicators;
         delete s.goal; delete s.history; delete s.taskFundingHistory; delete s.advancePaid;
         return s;
@@ -456,14 +496,29 @@
     }
     function syncTransfers() { S.transfers.forEach(x => { const v = transferComputed(x); if (v != null) x.amount = v; }); }
     const calculatedExpenseValue = () => (S.salary || 0) + S.extras.reduce((sum, i) => sum + (i.amount || 0), 0) - (S.monthlySavings || 0);
-    const surplusUsedValue = () => Math.min(Math.max(0, roundMoney(S.surplus)), Math.max(0, roundMoney(S.surplusUsed)));
-    const surplusTotal = () => Math.max(0, roundMoney(Math.max(0, roundMoney(S.surplus)) - surplusUsedValue()));
-    /* The margin = expenses minus every other expense row, plus what is used from the surplus. */
+    /* The surplus = the current surplus plus the rows added to the surplus part of the savings section.
+       The support row alone links it to the rest: ▲ moves an amount to the expense margin, ▼ to the savings balance;
+       the support row shows the whole surplus; what is left after ▲ and ▼ is the emergency balance at the top. */
+    const customSurplusPool = () => {
+        const sec = (S.savingsLayout && S.savingsLayout[0]) || [];
+        return S.savingsRows.filter(r => sec.includes(r.id)).reduce((t, r) => t + Math.max(0, Number(r.amount) || 0), 0);
+    };
+    const combinedSurplusPool = () => Math.max(0, roundMoney(Math.max(0, roundMoney(S.surplus)) + customSurplusPool()));
+    function usedFlowTotals() {
+        const f = S.usedFlow || {}, a = combinedSurplusPool();
+        const up = f.upOn ? Math.min(Math.max(0, Number(f.up) || 0), a) : 0;
+        const down = f.downOn ? Math.min(Math.max(0, Number(f.down) || 0), a - up) : 0;
+        return { up: roundMoney(up), down: roundMoney(down) };
+    }
+    const surplusUsedValue = () => { const f = usedFlowTotals(); return roundMoney(f.up + f.down); };
+    const surplusTotal = () => Math.max(0, roundMoney(combinedSurplusPool() - surplusUsedValue()));
+    const savingsBalance = () => roundMoney((S.savings || 0) + usedFlowTotals().down);
+    /* The margin = expenses minus every other expense row, plus the ▲ amount of the support row. */
     function syncMonthlyMargin(expenseValue = calculatedExpenseValue()) {
         const margin = S.expenses.find(isMonthlyMargin);
         if (!margin) return null;
         const others = S.expenses.reduce((sum, i) => sum + (isMonthlyMargin(i) ? 0 : effAmount(i)), 0);
-        margin.amount = roundMoney(roundMoney(expenseValue - others) + surplusUsedValue());
+        margin.amount = roundMoney(roundMoney(expenseValue - others) + usedFlowTotals().up);
         return margin;
     }
     function calc() {
@@ -482,7 +537,7 @@
         el.classList.toggle('neutral', amount <= 0);
     }
     function renderSurplusUsed() {
-        const v = surplusUsedValue(), amt = $('surplusUsedAmt');
+        const v = combinedSurplusPool(), amt = $('surplusUsedAmt');
         if (document.activeElement !== amt) amt.textContent = fmt(v);
         if ((S.fieldColors.surplusUsed || {}).amountColor) amt.style.removeProperty('color');
         else amt.style.color = v > 0 ? 'var(--pos)' : 'var(--muted)';
@@ -504,7 +559,8 @@
         $('kIncome').textContent = fmt(c.income);
         $('kExp').textContent = fmt(c.exp);
         $('kMonthly').textContent = fmt(S.monthlySavings || 0);
-        $('kSavings').textContent = fmt(S.savings || 0);
+        $('kSavings').textContent = fmt(savingsBalance());
+        if (document.activeElement !== $('savingsAmt')) $('savingsAmt').textContent = fmt(savingsBalance());
         $('kTasksLeft').textContent = fmt(c.tasksLeft);
         setSurplus($('kAfter'), surplusTotal());
         $('incomeTotal').textContent = fmt(c.income);
@@ -607,7 +663,7 @@
     const applyStaticFieldColors = () => Object.entries(STATIC_COLOR_FIELDS).forEach(([k, id]) => applyRowColors($(id), S.fieldColors[k]));
     Object.entries(STATIC_COLOR_FIELDS).forEach(([k, id]) => {
         const btn = $(id).querySelector('[data-field-paint]');
-        btn.addEventListener('click', () => openPalette(btn, S.fieldColors[k], $(id), { amt: true }));
+        btn.addEventListener('click', () => { if (Date.now() - svDragEnd < 400) return; openPalette(btn, S.fieldColors[k], $(id), { amt: true }); });
     });
 
     /* ===== Drag to reorder ===== */
@@ -927,18 +983,185 @@
         updateUndoButton();
     }
 
+    /* ===== The savings section and the support row ===== */
+    let svDragEnd = 0;
+    const svKeyOf = el => el.dataset.svid || Object.keys(SV_STATIC).find(k => SV_STATIC[k] === el.id) || null;
+    function savingsRowHTML(r) {
+        return '<div class="row color-field" data-svid="' + esc(r.id) + '">' +
+            '<button class="x" type="button" aria-label="' + esc(t('removeRow')) + '">×</button>' +
+            '<button class="paint" type="button"><span class="dot"></span></button>' +
+            '<span class="name" contenteditable="plaintext-only">' + esc(nameOf(r)) + '</span>' +
+            '<span class="tag-wrap">(<span class="tag" contenteditable="plaintext-only" data-placeholder="' + esc(t('source')) + '">' + esc(r.tag) + '</span>)</span>' +
+            '<span class="amt" contenteditable="plaintext-only">' + fmt(r.amount || 0) + '</span>' +
+            '</div>';
+    }
+    function bindSavingsRow(el, r) {
+        el.querySelector('.x').addEventListener('click', () => deleteSavingsRow(r.id));
+        bindText(el.querySelector('.name'), v => { r.name = v; delete r.nameKey; });
+        bindText(el.querySelector('.tag'), v => { r.tag = v; });
+        const amt = el.querySelector('.amt');
+        bindAmt(amt, () => r.amount, v => { r.amount = Math.max(0, v); });
+        blockNegativeInput(amt);
+        applyRowColors(el, r);
+        const paint = el.querySelector('.paint');
+        paint.addEventListener('click', () => { if (Date.now() - svDragEnd < 400) return; openPalette(paint, r, el, { amt: true }, renderSavings); });
+    }
+    /* The last row of a part cannot be removed. A fixed row is hidden (the surplus becomes 0) and comes back from «+ Savings row». */
+    function deleteSavingsRow(key) {
+        const keys = S.savingsLayout.find(k => k.includes(key));
+        if (!keys || keys.length <= 1) return;
+        keys.splice(keys.indexOf(key), 1);
+        if (SV_STATIC[key]) {
+            if (key === 'surplus') S.surplus = 0;
+            if (!S.savingsHidden.includes(key)) S.savingsHidden.push(key);
+        } else S.savingsRows = S.savingsRows.filter(x => x.id !== key);
+        renderAll(); save();
+    }
+    function renderSvPick() {
+        const names = { surplus: t('surplus'), advance: t('advance'), monthlySavings: t('monthlySavings'), tasksLeft: t('kTasksLeft'), savings: t('kSavings') };
+        $('svPick').innerHTML = ['secSurplus', 'secAdvance', 'secMonthly', 'secBalance'].map((n, i) => '<button type="button" data-sec="' + i + '">' + esc(t(n)) + '</button>').join('') +
+            S.savingsHidden.map(k => '<button type="button" data-restore="' + k + '">↺ ' + esc(names[k] || k) + '</button>').join('');
+    }
+    function renderSavings() {
+        const block = $('savingsBlock');
+        const secs = [...block.querySelectorAll('.sv-sec')];
+        block.querySelectorAll('[data-svid]').forEach(el => el.remove());
+        Object.entries(SV_STATIC).forEach(([key, id]) => {
+            const el = $(id);
+            if (!el.querySelector(':scope > .x')) {
+                const x = document.createElement('button');
+                x.className = 'x'; x.type = 'button'; x.textContent = '×';
+                x.addEventListener('click', () => deleteSavingsRow(key));
+                el.prepend(x);
+            }
+            el.querySelector(':scope > .x').setAttribute('aria-label', t('removeRow'));
+            $('svHidden').appendChild(el);
+        });
+        S.savingsLayout.forEach((keys, i) => keys.forEach(key => {
+            let el = SV_STATIC[key] ? $(SV_STATIC[key]) : null;
+            if (!el) {
+                const r = S.savingsRows.find(x => x.id === key);
+                if (!r) return;
+                const tmp = document.createElement('div');
+                tmp.innerHTML = savingsRowHTML(r);
+                el = tmp.firstElementChild;
+                bindSavingsRow(el, r);
+            }
+            secs[i].appendChild(el);
+            const x = el.querySelector(':scope > .x');
+            if (x) x.hidden = keys.length <= 1;
+        }));
+        renderSvPick();
+    }
+    function renderUsedFlow() {
+        const wrap = $('usedFlow');
+        const f = S.usedFlow || (S.usedFlow = {});
+        const one = (k, sym, title) => {
+            const on = !!f[k + 'On'];
+            return '<span class="flow ' + k + (on ? ' on' : '') + '" data-k="' + k + '" title="' + esc(t(title)) + '"><i role="button" tabindex="0" aria-label="' + esc(t(title)) + '">' + sym + '</i><span class="flow-n"' + (on ? ' contenteditable="plaintext-only" inputmode="decimal"' : '') + '>' + fmt(f[k] || 0) + '</span></span>';
+        };
+        wrap.innerHTML = '[' + one('up', '▲', 'flowUp') + one('down', '▼', 'flowDown') + ']';
+        wrap.querySelectorAll('.flow').forEach(b => {
+            const k = b.dataset.k, arrow = b.querySelector('i'), n = b.querySelector('.flow-n');
+            const toggle = () => {
+                f[k + 'On'] = !f[k + 'On'];
+                renderUsedFlow(); recompute(); save();
+                if (f[k + 'On']) { const nn = wrap.querySelector('.flow.' + k + ' .flow-n'); if (nn) nn.focus(); }
+            };
+            arrow.addEventListener('click', toggle);
+            arrow.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+            if (!b.classList.contains('on')) return;
+            bindAmt(n, () => f[k] || 0, v => { f[k] = Math.max(0, v); });
+            blockNegativeInput(n);
+        });
+    }
+    $('btnAddSaving').addEventListener('click', () => { $('svPick').hidden = !$('svPick').hidden; });
+    $('svPick').addEventListener('click', e => {
+        const back = e.target.closest('[data-restore]');
+        if (back) {
+            const key = back.dataset.restore;
+            S.savingsHidden = S.savingsHidden.filter(k => k !== key);
+            const i = defaultSavingsLayout().findIndex(keys => keys.includes(key));
+            S.savingsLayout[i < 0 ? 0 : i].push(key);
+            $('svPick').hidden = true;
+            renderSavings(); recompute(); save();
+            return;
+        }
+        const b = e.target.closest('[data-sec]');
+        if (!b) return;
+        const i = Number(b.dataset.sec);
+        const r = { id: uid(), nameKey: 'newSavingRow', name: '', tag: '', amount: 0 };
+        S.savingsRows.push(r);
+        const keys = S.savingsLayout[i], at = keys.indexOf('savings');
+        if (at > -1) keys.splice(at, 0, r.id); else keys.push(r.id);
+        $('svPick').hidden = true;
+        renderSavings(); recompute(); save();
+        const nameEl = document.querySelector('#savingsBlock [data-svid="' + r.id + '"] .name');
+        if (nameEl) { nameEl.focus(); selectAll(nameEl); }
+    });
+    $('savingsBlock').addEventListener('pointerdown', e => {
+        const block = $('savingsBlock');
+        const handle = e.target.closest('.paint');
+        if (!handle || !block.contains(handle)) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        const item = handle.closest('.row, .total');
+        if (!item) return;
+        e.preventDefault();
+        const sx = e.clientX, sy = e.clientY;
+        const secs = [...block.querySelectorAll('.sv-sec')];
+        let dragging = false;
+        const move = ev => {
+            if (!dragging && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 5) {
+                dragging = true;
+                item.classList.add('dragging');
+                document.body.classList.add('reordering');
+                hidePalette();
+            }
+            if (!dragging) return;
+            ev.preventDefault();
+            let best = secs[0], bd = Infinity;
+            secs.forEach(sec => {
+                const r = sec.getBoundingClientRect();
+                const d = ev.clientY < r.top ? r.top - ev.clientY : (ev.clientY > r.bottom ? ev.clientY - r.bottom : 0);
+                if (d < bd) { bd = d; best = sec; }
+            });
+            secs.forEach(sec => sec.classList.toggle('drop', sec === best));
+            const before = [...best.children].filter(c => c !== item).find(c => { const r = c.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
+            if (before) { if (item.nextElementSibling !== before) best.insertBefore(item, before); }
+            else if (best.lastElementChild !== item) best.appendChild(item);
+        };
+        const up = () => {
+            document.removeEventListener('pointermove', move);
+            document.removeEventListener('pointerup', up);
+            document.removeEventListener('pointercancel', up);
+            if (!dragging) return;
+            item.classList.remove('dragging');
+            document.body.classList.remove('reordering');
+            secs.forEach(sec => sec.classList.remove('drop'));
+            svDragEnd = Date.now();
+            const layout = secs.map(sec => [...sec.children].map(svKeyOf).filter(Boolean));
+            if (layout.some(keys => !keys.length)) { renderSavings(); return; }
+            S.savingsLayout = layout;
+            renderSavings(); recompute(); save();
+        };
+        document.addEventListener('pointermove', move, { passive: false });
+        document.addEventListener('pointerup', up);
+        document.addEventListener('pointercancel', up);
+    });
+
     function renderAll() {
         $('monthLabel').textContent = monthText();
         $('salaryName').textContent = S.salaryName || t('salary');
         $('salaryAmt').textContent = fmt(S.salary);
         $('monthlySavingsAmt').textContent = fmt(S.monthlySavings);
-        $('savingsAmt').textContent = fmt(S.savings);
+        $('savingsAmt').textContent = fmt(savingsBalance());
         $('surplusSource').textContent = S.surplusSource;
         $('surplusUsedName').textContent = S.surplusUsedName || t('surplusUsed');
         $('surplusAmt').textContent = fmt(S.surplus || 0);
         $('advanceAmt').textContent = fmt(S.advance || 0);
         applyStaticFieldColors();
         renderExtras(); renderExpenses(); renderTransfers(); renderPayments(); renderGroups();
+        renderSavings(); renderUsedFlow();
         recompute();
     }
 
@@ -977,13 +1200,12 @@
     bindText($('salaryName'), v => { S.salaryName = v.trim() === t('salary') ? '' : v; });
     bindAmt($('salaryAmt'), () => S.salary, v => { S.salary = v; });
     bindAmt($('monthlySavingsAmt'), () => S.monthlySavings, v => { S.monthlySavings = v; });
-    bindAmt($('savingsAmt'), () => S.savings, v => { S.savings = v; });
+    bindAmt($('savingsAmt'), () => savingsBalance(), v => { S.savings = roundMoney(v - usedFlowTotals().down); });
     bindText($('surplusSource'), v => { S.surplusSource = v; });
-    bindAmt($('surplusAmt'), () => S.surplus, v => { S.surplus = Math.max(0, v); S.surplusUsed = Math.min(S.surplusUsed, S.surplus); });
+    bindAmt($('surplusAmt'), () => S.surplus, v => { S.surplus = Math.max(0, v); });
     bindAmt($('advanceAmt'), () => S.advance, v => { S.advance = Math.max(0, v); });
     bindText($('surplusUsedName'), v => { S.surplusUsedName = v.trim() === t('surplusUsed') ? '' : v; });
-    bindAmt($('surplusUsedAmt'), () => S.surplusUsed, v => { S.surplusUsed = Math.min(Math.max(0, S.surplus), Math.max(0, v)); });
-    ['advanceAmt', 'surplusAmt', 'surplusUsedAmt'].forEach(id => blockNegativeInput($(id)));
+    ['advanceAmt', 'surplusAmt'].forEach(id => blockNegativeInput($(id)));
 
     /* ===== Backup, import, start empty ===== */
     $('btnBackup').addEventListener('click', () => {
