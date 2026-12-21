@@ -7,3 +7,4 @@ ios/build/
 
 # AppGallery store images, made locally from the test screenshots
 android/store/
+/cloud-artifacts/
