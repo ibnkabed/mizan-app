@@ -2,9 +2,15 @@
 
 **A monthly budget that keeps your salary, expenses, transfers, bills, savings and yearly tasks on one page.**
 
-Mizan works fully in **English** or fully in **Arabic**: one tap on the language button switches every word, including the sample rows you have not renamed yet. No account, no cloud, no ads, no AI model: everything stays on your phone.
-
 [![Watch the Mizan demo](docs/demo.gif)](https://youtu.be/j8AMs0rH7Hw)
+
+<p align="center">
+  <a href="#install"><img src="https://img.shields.io/badge/iPhone-how%20to%20install-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Install on iPhone"></a>
+  &nbsp;
+  <a href="https://github.com/ibnkabed/mizan-app/releases/latest/download/Mizan.apk"><img src="https://img.shields.io/badge/Android-download%20Mizan.apk-2e7d32?style=for-the-badge&logo=android&logoColor=white" alt="Download Mizan.apk for Android"></a>
+</p>
+
+Mizan works fully in **English** or fully in **Arabic**: one tap on the language button switches every word, including the sample rows you have not renamed yet. No account, no cloud, no ads, no AI model: everything stays on your phone.
 
 ## What it does
 
