@@ -48,6 +48,8 @@ final class MizanUITests: XCTestCase {
         app.typeText("400\n")
         XCTAssertTrue(text("900"), "the margin is lower by what was sent")
         XCTAssertTrue(text("+400"), "the available surplus at the top")
+        // iOS enlarges the page when a small field takes the focus: the page must stay whole.
+        XCTAssertGreaterThanOrEqual(button("Income").frame.minX, 0, "the page is not enlarged by typing")
         shot("en-03b-margin-sent")
 
         button("Tasks").tap()
