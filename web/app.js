@@ -958,6 +958,7 @@
         arrow.addEventListener('click', toggle);
         arrow.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
         if (!n.hasAttribute('contenteditable')) return;
+        start();
         n.addEventListener('focus', start);
         bindAmt(n, marginSent, v => put(true, v));
         blockNegativeInput(n);
