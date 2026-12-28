@@ -13,14 +13,15 @@
             title: 'Monthly Budget', subtitle: 'Salary • Expenses • Tasks • Savings • Transfers', monthTitle: 'Tap to edit the month',
             undo: 'Undo', undoNone: 'No changes to undo in this session', undoSome: 'Undo the last change — {n} steps available',
             summary: 'Month summary', kIncome: 'Net income', kExp: 'Expenses', kMonthly: 'Monthly savings', kSavings: 'Current savings',
-            kTasksLeft: 'Tasks remaining', kAfter: 'Emergency balance',
+            kTasksLeft: 'Tasks remaining', kAfter: 'Available surplus',
             incomeH: 'Net income', incomeDesc: 'Salary and extra income', salary: 'Salary', addExtra: '+ Extra income',
             extraHint: 'Extra income here counts toward net income',
             savingsH: 'Savings', savingsDesc: 'Savings, tasks and surplus', surplus: 'Current surplus', source: 'Source',
             advance: 'Advance from savings', monthlySavings: 'Monthly savings',
-            expensesH: 'Expenses', expensesDesc: 'Net income minus monthly savings', surplusUsed: 'Support',
-            surplusUsedTitle: 'The whole surplus: ▲ moves part of it to the expense margin, ▼ to savings; what is left is the emergency balance at the top',
-            flowUp: 'From the surplus to the expense margin', flowDown: 'From the surplus to your savings',
+            expensesH: 'Expenses', expensesDesc: 'Net income minus monthly savings', surplusUsed: 'Surplus',
+            surplusUsedTitle: 'Your surplus and what you sent from the margin: ▲ moves part of it to the expense margin, ▼ to savings; what is left is the available surplus at the top',
+            flowUp: 'From the surplus to the expense margin', flowDown: 'From the surplus to your savings', flowOut: 'From the margin to the surplus',
+            monthStart: 'Your month starts on day', baseAsk: 'Changed 3 months in a row (usually about {v}). Make it the base amount?', yes: 'Yes', no: 'No',
             addSaving: '+ Savings row', newSavingRow: 'New row', secSurplus: 'Surplus', secAdvance: 'Advance', secMonthly: 'Monthly savings', secBalance: 'Savings balance', removeRow: 'Remove', addExpense: '+ Expense',
             transfersH: 'Transfers', transfersDesc: 'Splitting the salary at the start of the month', addTransfer: '+ Transfer',
             billsH: 'Bills', billsDesc: 'Bills you pay by hand', addPayment: '+ Payment',
@@ -39,7 +40,7 @@
             paintAll: 'Choose the colour of the name, source or amount', paintNameAmount: 'Choose the colour of the name or amount',
             computedMargin: 'Calculated: expenses minus all other rows',
             computedTaskMargin: 'Calculated: the group total minus its items — tick “done” to show what is left',
-            savingsLinked: 'The first transfer: monthly savings, plus ▼ from the support row and the expenses whose source is “{tag}”',
+            savingsLinked: 'The first transfer: monthly savings, plus ▼ from the surplus row and the expenses whose source is “{tag}”',
             linked: 'Calculated: the sum of the expenses whose source is “{tag}” — change the source to change it',
             baseAmount: 'Base amount (reference)', monthAmount: "This month's amount", del: 'Delete', changeColour: 'Change colour',
             dragOverride: 'Drag to reorder — tap to colour or change the amount',
@@ -71,14 +72,15 @@
             title: 'الميزانية الشهرية', subtitle: 'الراتب • المصروفات • المهام • الادخار • الحوالات', monthTitle: 'اضغط لتعديل الشهر',
             undo: 'تراجع', undoNone: 'لا توجد تغييرات للتراجع عنها في هذه الجلسة', undoSome: 'التراجع عن آخر تغيير — متاح {n} خطوة',
             summary: 'ملخص الشهر', kIncome: 'صافي الدخل', kExp: 'قيمة المصروفات', kMonthly: 'قيمة الادخار الشهري', kSavings: 'رصيد الادخار الحالي',
-            kTasksLeft: 'المتبقي من المهام', kAfter: 'رصيد الطوارئ',
+            kTasksLeft: 'المتبقي من المهام', kAfter: 'الفائض المتاح',
             incomeH: 'صافي الدخل', incomeDesc: 'الراتب والدخل الإضافي', salary: 'الراتب', addExtra: '+ دخل إضافي',
             extraHint: 'الدخل الإضافي هنا يدخل ضمن صافي الدخل',
             savingsH: 'الادخار', savingsDesc: 'الادخار والمهام والفائض', surplus: 'الفائض الحالي', source: 'المصدر',
             advance: 'سلفة من الادخار', monthlySavings: 'قيمة الادخار الشهري',
-            expensesH: 'المصروفات', expensesDesc: 'صافي الدخل ناقص قيمة الادخار الشهري', surplusUsed: 'الدعم',
-            surplusUsedTitle: 'مجموع الفائض: ▲ ينقل منه إلى هامش المصروفات، و▼ إلى الادخار، والمتبقي هو رصيد الطوارئ في الأعلى',
-            flowUp: 'من الفائض إلى هامش المصروفات', flowDown: 'من الفائض إلى الادخار',
+            expensesH: 'المصروفات', expensesDesc: 'صافي الدخل ناقص قيمة الادخار الشهري', surplusUsed: 'الفائض',
+            surplusUsedTitle: 'الفائض وما أرسلته من الهامش: ▲ ينقل منه إلى هامش المصروفات، و▼ إلى الادخار، والمتبقي هو الفائض المتاح في الأعلى',
+            flowUp: 'من الفائض إلى هامش المصروفات', flowDown: 'من الفائض إلى الادخار', flowOut: 'من الهامش إلى الفائض',
+            monthStart: 'يبدأ شهرك يوم', baseAsk: 'عدّلته 3 أشهر متتالية (المعتاد نحو {v}). أجعله المبلغ الأساسي؟', yes: 'نعم', no: 'لا',
             addSaving: '+ خانة ادخار', newSavingRow: 'خانة جديدة', secSurplus: 'الفائض', secAdvance: 'السلفة', secMonthly: 'الادخار الشهري', secBalance: 'رصيد الادخار', removeRow: 'حذف', addExpense: '+ مصروف',
             transfersH: 'الحوالات', transfersDesc: 'توزيع الراتب أول الشهر', addTransfer: '+ حوالة',
             billsH: 'الفواتير', billsDesc: 'جميع الفواتير التي تتطلب الدفع يدويًا', addPayment: '+ دفعة',
@@ -97,7 +99,7 @@
             paintAll: 'اختر لون الاسم أو المصدر أو المبلغ', paintNameAmount: 'اختر لون الاسم أو المبلغ',
             computedMargin: 'يُحسب تلقائيًا: قيمة المصروفات ناقص مجموع البنود',
             computedTaskMargin: 'يُحسب تلقائيًا: مجموع المهمة ناقص بنودها — حدِّد «تم» لإظهار المتبقي',
-            savingsLinked: 'أول حوالة: قيمة الادخار الشهري، ويضاف إليها ▼ من خانة الدعم والمصروفات التي مصدرها «{tag}»',
+            savingsLinked: 'أول حوالة: قيمة الادخار الشهري، ويضاف إليها ▼ من خانة الفائض والمصروفات التي مصدرها «{tag}»',
             linked: 'يُحسب تلقائيًا: مجموع بنود المصروفات التي مصدرها «{tag}» — عدّل المصدر لتغييره',
             baseAmount: 'المبلغ الأساسي (مرجع)', monthAmount: 'مبلغ هذا الشهر', del: 'حذف', changeColour: 'تغيير اللون',
             dragOverride: 'اسحب لإعادة الترتيب — اضغط للتلوين أو تعديل القيمة',
@@ -177,7 +179,7 @@
     function normName(s) { return String(s || '').replace(/ـ/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
     const MARGIN_NAMES = ['هامش', 'الهامش', 'هامش المهمة', 'هامش المهام', 'margin', 'task margin'];
     function isMarginName(name) { return MARGIN_NAMES.includes(normName(name)); }
-    /* The first transfer row is always the one linked to monthly savings and to ▼ in the support row. */
+    /* The first transfer row is always the one linked to monthly savings and to ▼ in the surplus row. */
     function isSavingsTransfer(item) { return !!item && !!S && Array.isArray(S.transfers) && S.transfers[0] === item; }
 
     /* ===== Sample data (every row can be renamed or deleted) ===== */
@@ -226,6 +228,10 @@
             ],
             savings: 10000,
             surplus: 0,
+            marginSurplus: 0,
+            marginSend: null,
+            monthStart: 1,
+            overrideHistory: [],
             surplusSource: '',
             advance: 0,
             usedFlow: {},
@@ -281,7 +287,7 @@
         return s;
     }
 
-    const SOURCE_KEYS = { 'رصيد الادخار': 'savings', 'الفائض': 'surplus', 'رصيد الطوارئ': 'surplus', 'هامش المصروفات': 'margin' };
+    const SOURCE_KEYS = { 'رصيد الادخار': 'savings', 'الفائض': 'surplus', 'رصيد الطوارئ': 'surplus', 'الفائض المتاح': 'surplus', 'هامش المصروفات': 'margin' };
 
     /* Fit older or imported states (including the original Arabic budget's backups) to this version. */
     function normalize(s) {
@@ -290,6 +296,10 @@
         if (typeof s.monthlySavings !== 'number') s.monthlySavings = 0;
         s.surplus = num(typeof s.surplus === 'number' ? s.surplus : s.emergency);
         s.advance = num(s.advance);
+        s.marginSurplus = num(s.marginSurplus);
+        if (!s.marginSend || typeof s.marginSend !== 'object') s.marginSend = null;
+        s.monthStart = Math.min(28, Math.max(1, Math.round(Number(s.monthStart)) || 1));
+        s.overrideHistory = (Array.isArray(s.overrideHistory) ? s.overrideHistory : []).filter(r => r && typeof r.id === 'string' && typeof r.month === 'string' && isFinite(r.base) && isFinite(r.override));
         s.savings = Number(s.savings) || 0;
         if (typeof s.surplusSource !== 'string') s.surplusSource = '';
         if (typeof s.surplusUsedName !== 'string') s.surplusUsedName = '';
@@ -300,7 +310,7 @@
         ['salary', 'monthlySavings', 'savings', 'tasksLeft', 'surplus', 'advance', 'surplusUsed'].forEach(k => {
             if (!s.fieldColors[k] || typeof s.fieldColors[k] !== 'object') s.fieldColors[k] = {};
         });
-        if (['المستخدم من الفائض', 'الدعم', 'used from surplus', 'support'].includes(normName(s.surplusUsedName))) s.surplusUsedName = '';
+        if (['المستخدم من الفائض', 'الدعم', 'الفائض', 'used from surplus', 'support', 'surplus'].includes(normName(s.surplusUsedName))) s.surplusUsedName = '';
         normalizeSavingsSection(s);
         const rows = [...s.extras, ...s.expenses, ...s.transfers, ...s.payments];
         rows.forEach(o => {
@@ -397,6 +407,7 @@
         $('saveState').textContent = t('savedAt', { time });
     }
     function save() {
+        recordOverrides();
         captureUndoStep();
         clearTimeout(saveTimer);
         saveTimer = setTimeout(persist, 250);
@@ -458,6 +469,19 @@
         el.addEventListener('input', () => { o[field] = el.textContent; delete o[field + 'Key']; save(); });
         el.addEventListener('keydown', enterBlur);
     }
+    /* A tap anywhere on the source's brackets starts writing in it, and clearing it leaves it truly empty (Safari keeps a <br>). */
+    document.addEventListener('click', e => {
+        const wrap = e.target.closest && e.target.closest('.tag-wrap');
+        const tag = wrap && wrap.querySelector('.tag[contenteditable]');
+        if (!tag || document.activeElement === tag) return;
+        tag.focus();
+        const r = document.createRange(); r.selectNodeContents(tag); r.collapse(false);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    });
+    document.addEventListener('input', e => {
+        const el = e.target;
+        if (el.classList && el.classList.contains('tag') && !el.textContent && el.firstChild) el.textContent = '';
+    });
     function bindAmt(el, get, set) {
         el.addEventListener('focus', () => { const v = get() || 0; el.textContent = (v % 1 !== 0) ? String(v) : String(v || ''); selectAll(el); });
         el.addEventListener('keydown', enterBlur);
@@ -483,7 +507,7 @@
     /* The row's amount for this month: the month's own value if set, else the base amount. */
     const effAmount = item => (item && item.override != null) ? item.override : ((item && item.amount) || 0);
     /* A transfer equals the sum of the expenses with the same source, else it stays manual.
-       The first transfer always adds monthly savings and ▼ of the support row. A manual row that becomes first
+       The first transfer always adds monthly savings and ▼ of the surplus row. A manual row that becomes first
        keeps its own amount in manualBase and gets it back when it leaves the first place;
        kind 'savingsTransfer' marks a first row whose amount was computed, so it is never kept as manual. */
     function transferTagTotal(x) {
@@ -508,14 +532,24 @@
     }
     function syncTransfers() { S.transfers.forEach(x => { const v = transferComputed(x); if (v != null) x.amount = v; }); }
     const calculatedExpenseValue = () => (S.salary || 0) + S.extras.reduce((sum, i) => sum + (i.amount || 0), 0) - (S.monthlySavings || 0);
-    /* The surplus = the current surplus plus the rows added to the surplus part of the savings section.
-       The support row alone links it to the rest: ▲ moves an amount to the expense margin, ▼ to the savings balance;
-       the support row shows the whole surplus; what is left after ▲ and ▼ is the emergency balance at the top. */
+    /* The budget month, "2027-03": it starts on the day the user chose (S.monthStart), such as the salary's day. */
+    function cycleKey(date, back) {
+        const d = new Date(date.getFullYear(), date.getMonth() - (date.getDate() >= S.monthStart ? 0 : 1) - (back || 0), 1);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+    /* ▼ in the margin row moves an amount to the surplus row, where it stays for the coming months (marginSurplus).
+       It is taken from the margin of the month it was sent in alone, so the next month starts with a full margin. */
+    const marginSendNow = () => (S.marginSend && S.marginSend.month === cycleKey(new Date())) ? S.marginSend : null;
+    const marginSent = () => { const m = marginSendNow(); return m && m.on ? Math.max(0, roundMoney(m.amount)) : 0; };
+    /* The surplus = the current surplus, the rows added to the surplus part of the savings section, and what came from
+       the margin. The surplus row links it to the rest: ▲ moves an amount to the expense margin, ▼ to the savings
+       balance; what is left after both is the available surplus at the top. */
     const customSurplusPool = () => {
         const sec = (S.savingsLayout && S.savingsLayout[0]) || [];
         return S.savingsRows.filter(r => sec.includes(r.id)).reduce((t, r) => t + Math.max(0, Number(r.amount) || 0), 0);
     };
-    const combinedSurplusPool = () => Math.max(0, roundMoney(Math.max(0, roundMoney(S.surplus)) + customSurplusPool()));
+    const savingsSurplusPool = () => roundMoney(Math.max(0, roundMoney(S.surplus)) + customSurplusPool());
+    const combinedSurplusPool = () => Math.max(0, roundMoney(savingsSurplusPool() + (S.marginSurplus || 0)));
     function usedFlowTotals() {
         const f = S.usedFlow || {}, a = combinedSurplusPool();
         const up = f.upOn ? Math.min(Math.max(0, Number(f.up) || 0), a) : 0;
@@ -525,12 +559,12 @@
     const surplusUsedValue = () => { const f = usedFlowTotals(); return roundMoney(f.up + f.down); };
     const surplusTotal = () => Math.max(0, roundMoney(combinedSurplusPool() - surplusUsedValue()));
     const savingsBalance = () => roundMoney((S.savings || 0) + usedFlowTotals().down);
-    /* The margin = expenses minus every other expense row, plus the ▲ amount of the support row. */
+    /* The margin = expenses minus every other expense row, plus the ▲ amount of the surplus row, minus what was sent to the surplus this month. */
     function syncMonthlyMargin(expenseValue = calculatedExpenseValue()) {
         const margin = S.expenses.find(isMonthlyMargin);
         if (!margin) return null;
         const others = S.expenses.reduce((sum, i) => sum + (isMonthlyMargin(i) ? 0 : effAmount(i)), 0);
-        margin.amount = roundMoney(roundMoney(expenseValue - others) + usedFlowTotals().up);
+        margin.amount = roundMoney(roundMoney(expenseValue - others) + usedFlowTotals().up - marginSent());
         return margin;
     }
     function calc() {
@@ -560,13 +594,14 @@
         const margin = S.expenses.find(isMonthlyMargin);
         if (margin) {
             const row = document.querySelector('[data-id="' + margin.id + '"]');
-            if (row) { const a = row.querySelector('.amt'); if (a) a.textContent = fmt(margin.amount); applyRowColors(row, margin); }
+            if (row) { const a = row.querySelector('.amt'); if (a) a.textContent = fmt(margin.amount); applyRowColors(row, margin); const sent = row.querySelector('.flow-n'); if (sent && document.activeElement !== sent) sent.textContent = fmt(marginSent()); }
         }
         S.transfers.forEach(x => {
             if (transferComputed(x) == null) return;
             const cell = document.querySelector('#transferRows [data-id="' + x.id + '"] .amt');
             if (cell && document.activeElement !== cell) cell.textContent = fmt(x.amount);
         });
+        S.expenses.forEach(renderBaseAsk);
         renderSurplusUsed();
         $('kIncome').textContent = fmt(c.income);
         $('kExp').textContent = fmt(c.exp);
@@ -722,6 +757,62 @@
     const unitRule = o => o.unit === 'daily' ? { per: 30, label: t('unitDaily'), title: t('unitDailyTitle') } : null;
     const unitValue = (o, u) => Math.round(roundMoney((((o.override != null) ? o.override : o.amount) || 0) / u.per) * 100) / 100;
 
+    /* ===== «Make it the base amount?» after three months in a row changed the same way ===== */
+    const HISTORY_MONTHS = 12;
+    const isOverridden = o => !isMonthlyMargin(o) && !unitRule(o) && o.override != null && o.override !== (o.amount || 0);
+    /* Runs with every save and writes the current month's record only. */
+    function recordOverrides(now) {
+        const date = now || new Date(), month = cycleKey(date), oldest = cycleKey(date, HISTORY_MONTHS - 1);
+        /* Going back to the base amount in the month's last week prepares the next month, so this month's record stays. */
+        const next = new Date(date.getFullYear(), date.getMonth() + (date.getDate() >= S.monthStart ? 1 : 0), S.monthStart);
+        const closing = next - date <= 7 * 86400000;
+        const items = new Map(S.expenses.map(e => [e.id, e]));
+        S.overrideHistory = S.overrideHistory.filter(r => {
+            const o = items.get(r.id);
+            return o && r.month >= oldest && (r.month !== month || (closing && o.override == null));
+        });
+        S.expenses.filter(isOverridden).forEach(o => S.overrideHistory.push({ id: o.id, month, base: o.amount || 0, override: o.override }));
+    }
+    /* { median, direction } when the row deserves the question, else null. */
+    function baseSuggestion(o, now) {
+        if (!isOverridden(o)) return null;
+        const date = now || new Date(), base = o.amount || 0, direction = Math.sign(o.override - base), values = [o.override];
+        for (let back = 1; back <= 2; back++) {
+            const month = cycleKey(date, back), r = S.overrideHistory.find(x => x.id === o.id && x.month === month);
+            if (!r || r.base !== base || Math.sign(r.override - base) !== direction) return null;
+            values.push(r.override);
+        }
+        const median = values.sort((a, b) => a - b)[1], no = o.baseAskNo;
+        /* After «No» it asks again only when the direction turns or the usual amount moves by 20%. */
+        if (no && no.direction === direction && Math.abs(median - no.median) < Math.max(1, no.median * 0.2)) return null;
+        return { median, direction };
+    }
+    /* The line is updated in place, so a tap on its button is not lost when the amount loses the focus. */
+    function renderBaseAsk(o) {
+        const rowEl = $('expenseRows').querySelector('.row[data-id="' + o.id + '"]');
+        if (!rowEl) return;
+        let line = rowEl.nextElementSibling;
+        if (line && !line.classList.contains('base-ask')) line = null;
+        const s = baseSuggestion(o);
+        if (!s) { if (line) line.remove(); return; }
+        if (!line) {
+            line = document.createElement('div');
+            line.className = 'base-ask';
+            line.innerHTML = '<span></span><button type="button" data-answer="yes">' + esc(t('yes')) + '</button><button type="button" data-answer="no">' + esc(t('no')) + '</button>';
+            line.addEventListener('click', e => { const b = e.target.closest('[data-answer]'); if (b) answerBaseAsk(o, b.dataset.answer === 'yes'); });
+            rowEl.after(line);
+        }
+        const text = t('baseAsk', { v: fmt(s.median) }), span = line.querySelector('span');
+        if (span.textContent !== text) span.textContent = text;
+    }
+    function answerBaseAsk(o, yes) {
+        const s = baseSuggestion(o);
+        if (!s) return;
+        if (yes) { o.amount = s.median; delete o.override; delete o.baseAskNo; }
+        else o.baseAskNo = { direction: s.direction, median: s.median };
+        renderExpenses(); recompute(); save();
+    }
+
     /* ===== Rows ===== */
     function rowHTML(o, opts) {
         const marginComputed = opts.monthlyMargin && isMonthlyMargin(o);
@@ -735,6 +826,8 @@
             : (taskMarginComputed ? t('computedTaskMargin')
             : (savingsTransfer ? t('savingsLinked', { tag: tagOf(o) })
             : (transferLinked ? t('linked', { tag: tagOf(o) }) : '')));
+        const sendOn = marginComputed && !!(marginSendNow() || {}).on;
+        const sendCell = marginComputed ? '<span class="flow-wrap" title="' + esc(t('flowOut')) + '">[<span class="flow out' + (sendOn ? ' on' : '') + '"><i role="button" tabindex="0" aria-label="' + esc(t('flowOut')) + '">▼</i><span class="flow-n"' + (sendOn ? ' contenteditable="plaintext-only" inputmode="decimal" enterkeyhint="done"' : '') + '>' + fmt(marginSent()) + '</span></span>]</span>' : '';
         const overriding = opts.override && !amtComputed && o.override != null;
         const unit = opts.override && !amtComputed && unitRule(o);
         const colored = o.nameColor || o.sourceColor || o.amountColor || o.unitColor;
@@ -757,7 +850,7 @@
             (opts.amountBeforeSource ? amtCell : '') +
             (hasTag ? '<span class="tag-wrap">(<span class="tag" contenteditable="plaintext-only" data-placeholder="' + esc(t('source')) + '">' + esc(tagOf(o)) + '</span>)</span>' : '') +
             (unit ? '<span class="unit-wrap" title="' + esc(unit.title) + '">[<span class="unit-n" contenteditable="plaintext-only">' + unitValue(o, unit) + '</span><span class="unit-l">' + esc(unit.label) + '</span>]</span>' : '') +
-            struckAmtCell + (opts.amountBeforeSource ? '' : amtCell) +
+            struckAmtCell + sendCell + (opts.amountBeforeSource ? '' : amtCell) +
             '</div>';
     }
 
@@ -779,6 +872,7 @@
         if (marginComputed) {
             const mp = rowEl.querySelector('.paint');
             mp.addEventListener('click', () => openPalette(mp, o, rowEl, { amt: true }));
+            bindMarginSend(rowEl);
             return;
         }
         rowEl.querySelector('.x').addEventListener('click', async () => {
@@ -842,6 +936,33 @@
         });
     }
 
+    function bindMarginSend(rowEl) {
+        const arrow = rowEl.querySelector('.flow.out i'), n = rowEl.querySelector('.flow.out .flow-n');
+        /* What it starts from is read once, when the writing begins, so half-typed numbers do not change it. */
+        let base = 0, room = 0;
+        const start = () => {
+            base = (S.marginSurplus || 0) - marginSent();
+            room = Math.max(0, roundMoney(syncMonthlyMargin().amount + marginSent()));
+        };
+        const put = (on, v) => {
+            const amount = Math.min(Math.max(0, roundMoney(v)), room);
+            S.marginSend = { month: cycleKey(new Date()), on, amount };
+            S.marginSurplus = Math.max(0, roundMoney(base + amount));
+        };
+        const toggle = () => {
+            const on = !(marginSendNow() || {}).on;
+            start(); put(on, 0);
+            renderExpenses(); recompute(); save();
+            if (on) { const el = document.querySelector('#expenseRows .flow.out .flow-n'); if (el) el.focus(); }
+        };
+        arrow.addEventListener('click', toggle);
+        arrow.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        if (!n.hasAttribute('contenteditable')) return;
+        n.addEventListener('focus', start);
+        bindAmt(n, marginSent, v => put(true, v));
+        blockNegativeInput(n);
+    }
+
     function renderList(containerId, list, opts, rerender) {
         const c = $(containerId);
         c.innerHTML = list.map(o => rowHTML(o, opts)).join('');
@@ -856,6 +977,7 @@
         syncMonthlyMargin();
         S.expenses = S.expenses.filter(e => !isMonthlyMargin(e)).concat(S.expenses.filter(isMonthlyMargin));
         renderList('expenseRows', S.expenses, { amt: true, tag: true, monthlyMargin: true, override: true }, renderExpenses);
+        S.expenses.forEach(renderBaseAsk);
     };
     const renderTransfers = () => renderList('transferRows', S.transfers, { amt: true, tag: true, transferLink: true }, renderTransfers);
     const renderPayments = () => renderList('paymentRows', S.payments, { tag: true }, renderPayments);
@@ -995,7 +1117,7 @@
         updateUndoButton();
     }
 
-    /* ===== The savings section and the support row ===== */
+    /* ===== The savings section and the surplus row ===== */
     let svDragEnd = 0;
     const svKeyOf = el => el.dataset.svid || Object.keys(SV_STATIC).find(k => SV_STATIC[k] === el.id) || null;
     function savingsRowHTML(r) {
@@ -1171,6 +1293,7 @@
         $('surplusUsedName').textContent = S.surplusUsedName || t('surplusUsed');
         $('surplusAmt').textContent = fmt(S.surplus || 0);
         $('advanceAmt').textContent = fmt(S.advance || 0);
+        $('monthStart').textContent = String(S.monthStart);
         applyStaticFieldColors();
         renderExtras(); renderExpenses(); renderTransfers(); renderPayments(); renderGroups();
         renderSavings(); renderUsedFlow();
@@ -1217,7 +1340,16 @@
     bindAmt($('surplusAmt'), () => S.surplus, v => { S.surplus = Math.max(0, v); });
     bindAmt($('advanceAmt'), () => S.advance, v => { S.advance = Math.max(0, v); });
     bindText($('surplusUsedName'), v => { S.surplusUsedName = v.trim() === t('surplusUsed') ? '' : v; });
-    ['advanceAmt', 'surplusAmt'].forEach(id => blockNegativeInput($(id)));
+    bindAmt($('surplusUsedAmt'), combinedSurplusPool, v => { S.marginSurplus = Math.max(0, roundMoney(v - savingsSurplusPool())); });
+    const startEl = $('monthStart');
+    startEl.addEventListener('focus', () => selectAll(startEl));
+    startEl.addEventListener('keydown', enterBlur);
+    startEl.addEventListener('blur', () => {
+        S.monthStart = Math.min(28, Math.max(1, Math.round(parseNum(startEl.textContent)) || 1));
+        startEl.textContent = String(S.monthStart);
+        renderExpenses(); recompute(); save();
+    });
+    ['advanceAmt', 'surplusAmt', 'surplusUsedAmt'].forEach(id => blockNegativeInput($(id)));
 
     /* ===== Backup, import, start empty ===== */
     $('btnBackup').addEventListener('click', () => {
@@ -1293,6 +1425,10 @@
         S.savingsRows = [{ id: 'demoBonus', name: ar ? 'مكافأة نهاية العام' : 'Year-end bonus', tag: ar ? 'العمل' : 'Work', amount: 800 }];
         S.savingsLayout[0].push('demoBonus');
         S.usedFlow = { upOn: true, up: 300, downOn: true, down: 500 };
+        S.marginSend = { month: cycleKey(new Date()), on: true, amount: 200 };
+        S.marginSurplus = 200;
+        S.expenses[1].override = 1800;
+        S.overrideHistory = [1, 2].map(back => ({ id: S.expenses[1].id, month: cycleKey(new Date(), back), base: 1500, override: 1700 + back * 50 }));
         S.groups[0].items[0].done = true;
         S.groups[1].collapsed = false;
         S.groups[1].items[1].done = true;

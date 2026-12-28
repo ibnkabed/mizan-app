@@ -42,6 +42,14 @@ final class MizanUITests: XCTestCase {
         XCTAssertTrue(text("New expense"), "a new expense row")
         shot("en-03-expense-added")
 
+        // ▼ in the margin row sends part of the margin (1,300) to the surplus.
+        button("From the margin to the surplus").tap()
+        Thread.sleep(forTimeInterval: 1)
+        app.typeText("400\n")
+        XCTAssertTrue(text("900"), "the margin is lower by what was sent")
+        XCTAssertTrue(text("+400"), "the available surplus at the top")
+        shot("en-03b-margin-sent")
+
         button("Tasks").tap()
         XCTAssertTrue(text("Car maintenance"))
         button("Done").tap()

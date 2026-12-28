@@ -73,6 +73,12 @@ class AppUiTest {
         tap(s, "Expenses"); waitFor(s, "Groceries"); shot("en-02-expenses")
         tap(s, "+ Expense"); waitFor(s, "New expense"); shot("en-03-expense-added")
 
+        // ▼ in the margin row sends part of the margin (1,300) to the surplus.
+        assertEquals("true", js(s, "(() => { document.querySelector('#expenseRows .flow.out i').click(); const n = document.querySelector('#expenseRows .flow.out .flow-n'); n.textContent = '400'; n.dispatchEvent(new Event('input', { bubbles: true })); n.blur(); return true; })()"))
+        waitFor(s, "+400")
+        assertEquals("\"900\"", js(s, "document.querySelector('#expenseRows .row.computed .amt').textContent"))
+        shot("en-03b-margin-sent")
+
         tap(s, "Tasks"); waitFor(s, "Car maintenance")
         assertEquals("true", js(s, "(() => { document.querySelector('#groupsWrap .tick').click(); return true; })()"))
         waitFor(s, "4,900")

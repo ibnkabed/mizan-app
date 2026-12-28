@@ -47,6 +47,7 @@
                 <div class="rows" id="extraRows"></div>
                 <button class="add" data-add="extra" data-i18n="addExtra"></button>
                 <div class="hint" data-i18n="extraHint"></div>
+                <div class="hint month-start"><span data-i18n="monthStart"></span> <span id="monthStart" contenteditable="plaintext-only" inputmode="numeric" enterkeyhint="done">1</span></div>
             </section>
 
             <section class="block" id="savingsBlock">
@@ -103,7 +104,7 @@
                     <button class="paint field-paint" type="button" data-field-paint="surplusUsed" data-i18n-title="paintNameAmount"><span class="dot"></span></button>
                     <span class="name" id="surplusUsedName" contenteditable="plaintext-only"></span>
                     <span class="flow-wrap" id="usedFlow"></span>
-                    <span class="amt" id="surplusUsedAmt">0</span>
+                    <span class="amt" id="surplusUsedAmt" contenteditable="plaintext-only">0</span>
                 </div>
                 <button class="add" data-add="expense" data-i18n="addExpense"></button>
             </section>
