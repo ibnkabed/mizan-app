@@ -30,7 +30,7 @@ final class MizanUITests: XCTestCase {
     /// The section bar stays whole at the bottom of the screen, whatever the page does.
     private func checkBar(_ tab: String, _ when: String) {
         let f = button(tab).frame, screen = app.frame
-        XCTAssertGreaterThanOrEqual(f.minX, -1, "the bar is not cut: \(when)")
+        XCTAssertGreaterThanOrEqual(f.minX, 0, "the page is not enlarged and the bar is not cut: \(when)")
         XCTAssertGreaterThan(f.maxY, screen.maxY - 60, "the bar is at the bottom: \(when)")
         XCTAssertLessThanOrEqual(f.maxY, screen.maxY + 1, "the bar is inside the screen: \(when)")
     }

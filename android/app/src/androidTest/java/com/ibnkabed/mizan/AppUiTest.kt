@@ -97,7 +97,9 @@ class AppUiTest {
         js(s, "document.getElementById('confirmOk').click()"); Thread.sleep(400)
         yes(s, "deleted", "document.getElementById('kMonthly').textContent === '0' && document.getElementById('kExp').textContent === '10,500'")
         tap(s, "Expenses")
+        Thread.sleep(1200)   // the page glides to its top after a tab, and scrolling closes the palette
         js(s, "document.querySelectorAll('#expenseRows .paint')[1].click()"); shot("en-06-palette")
+        yes(s, "the palette offers the daily amount", "!document.getElementById('palette').hidden && !document.querySelector('[data-action=daily]').hidden")
         js(s, "document.querySelector('[data-action=daily]').click()")
         yes(s, "60 a day is 1,800", "(() => { const r = document.querySelectorAll('#expenseRows .row')[1], n = r.querySelector('.unit-n'); n.textContent = '60'; n.dispatchEvent(new Event('input', { bubbles: true })); n.blur(); return r.querySelector('.amt').textContent === '1,800'; })()")
         shot("en-07-daily")
