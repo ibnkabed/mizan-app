@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // The UI tests start from the sample budget every time.
+        // The UI tests start from the first budget every time.
         if (intent.getBooleanExtra("reset", false)) stateFile.delete()
 
         val background = Color.rgb(11, 17, 20)

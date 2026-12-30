@@ -37,7 +37,7 @@ final class BudgetStore {
     }
 
     init() {
-        // The UI tests start from the sample budget every time.
+        // The UI tests start from the first budget every time.
         if ProcessInfo.processInfo.arguments.contains("--reset") { try? FileManager.default.removeItem(at: file) }
     }
 
@@ -72,6 +72,10 @@ struct BudgetWebView: UIViewRepresentable {
         if let i = args.firstIndex(of: "--demo"), i + 1 < args.count,
            let scene = try? String(data: JSONEncoder().encode(args[i + 1]), encoding: .utf8) {
             controller.addUserScript(WKUserScript(source: "window.MIZAN_DEMO = \(scene);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        // The UI tests' starting point: `--sample` fills the first budget with amounts and saves it like a real one.
+        if args.contains("--sample") {
+            controller.addUserScript(WKUserScript(source: "window.MIZAN_SAMPLE = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
         controller.add(context.coordinator, name: "mizan")
         config.userContentController = controller

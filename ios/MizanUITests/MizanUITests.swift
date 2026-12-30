@@ -27,8 +27,36 @@ final class MizanUITests: XCTestCase {
         app.webViews.staticTexts[value].firstMatch.waitForExistence(timeout: timeout)
     }
 
+    /// The section bar stays whole at the bottom of the screen, whatever the page does.
+    private func checkBar(_ tab: String, _ when: String) {
+        let f = button(tab).frame, screen = app.frame
+        XCTAssertGreaterThanOrEqual(f.minX, -1, "the bar is not cut: \(when)")
+        XCTAssertGreaterThan(f.maxY, screen.maxY - 60, "the bar is at the bottom: \(when)")
+        XCTAssertLessThanOrEqual(f.maxY, screen.maxY + 1, "the bar is inside the screen: \(when)")
+    }
+
+    /// A new user finds named rows in every section, with every amount zero.
+    func test0_FirstRun() {
+        app.launchArguments = ["--reset", "-AppleLanguages", "(ar)", "-AppleLocale", "ar_SA"]
+        app.launch()
+        XCTAssertTrue(text("الميزانية الشهرية", timeout: 30), "the page loads in Arabic")
+        XCTAssertTrue(text("الراتب"))
+        XCTAssertFalse(app.webViews.staticTexts["10,500"].exists, "no sample amounts")
+        checkBar("الدخل والادخار", "first run")
+        shot("first-ar-01-income")
+        app.webViews.firstMatch.swipeUp()
+        checkBar("الدخل والادخار", "after scrolling")
+        shot("first-ar-02-savings")
+        button("المصروفات").tap()
+        XCTAssertTrue(text("مصروف يومي"))
+        shot("first-ar-03-expenses")
+        button("المهام").tap()
+        XCTAssertTrue(text("صيانة السيارة"))
+        shot("first-ar-04-tasks")
+    }
+
     func test1_EnglishThenArabic() {
-        app.launchArguments = ["--reset", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["--reset", "--sample", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         // The first look after a launch waits longer: the simulator runner can be slow to start the page.
         XCTAssertTrue(text("Monthly Budget", timeout: 30), "the page loads in English")
@@ -49,7 +77,7 @@ final class MizanUITests: XCTestCase {
         XCTAssertTrue(text("900"), "the margin is lower by what was sent")
         XCTAssertTrue(text("+400"), "the available surplus at the top")
         // iOS enlarges the page when a small field takes the focus: the page must stay whole.
-        XCTAssertGreaterThanOrEqual(button("Income").frame.minX, 0, "the page is not enlarged by typing")
+        checkBar("Income & Savings", "after typing")
         shot("en-03b-margin-sent")
 
         button("Tasks").tap()
@@ -65,7 +93,7 @@ final class MizanUITests: XCTestCase {
         button("المصروفات").tap()
         XCTAssertTrue(text("المقاضي"))
         shot("ar-02-expenses")
-        button("صافي الدخل").tap()
+        button("الدخل والادخار").tap()
         XCTAssertTrue(text("الراتب"))
         shot("ar-03-income")
 

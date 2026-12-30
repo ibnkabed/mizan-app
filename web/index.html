@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="phone">
+<div class="page">
 
 <header>
     <button id="btnLang" class="lang-btn" type="button"></button>
@@ -138,6 +140,15 @@
     </div>
 </main>
 
+<footer>
+    <span id="saveState"></span>
+    <button id="btnBackup"><span aria-hidden="true">▣</span><span data-i18n="backup"></span></button>
+    <button id="btnImport"><span aria-hidden="true">↑</span><span data-i18n="import"></span></button>
+    <button id="btnClear"><span aria-hidden="true">○</span><span data-i18n="clearAll"></span></button>
+    <span class="copyright">© 2026 IbnKabed</span>
+</footer>
+</div>
+
 <nav class="mobile-tabs" data-i18n-aria="tabsAria">
     <button class="mobile-tab active" type="button" data-mobile-tab="0" aria-selected="true">
         <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -152,14 +163,8 @@
         <span data-i18n="tabTasks"></span>
     </button>
 </nav>
+</div>
 
-<footer>
-    <span id="saveState"></span>
-    <button id="btnBackup"><span aria-hidden="true">▣</span><span data-i18n="backup"></span></button>
-    <button id="btnImport"><span aria-hidden="true">↑</span><span data-i18n="import"></span></button>
-    <button id="btnClear"><span aria-hidden="true">○</span><span data-i18n="clearAll"></span></button>
-    <span class="copyright">© 2026 IbnKabed</span>
-</footer>
 
 <dialog id="archiveDialog">
     <div class="dialog-head"><h2 data-i18n="archiveTitle"></h2><p data-i18n="archiveText"></p></div>
@@ -182,6 +187,7 @@
     </div>
     <div class="palette-actions" id="paletteActions" hidden>
         <button type="button" data-action="override"></button>
+        <button type="button" data-action="daily"></button>
     </div>
     <div class="palette-colors" data-i18n-aria="colorsAria">
         <button type="button" data-c="#96b8a3" style="background:#96b8a3" data-i18n-title="cGreen"></button>

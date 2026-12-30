@@ -60,13 +60,54 @@ class AppUiTest {
         return ActivityScenario.launch(intent)
     }
 
-    @Test
-    fun englishThenArabic() {
-        var s = start(reset = true)
+    /** A start without anything saved, not even the language. */
+    private fun fresh(): ActivityScenario<MainActivity> {
+        val s = start(reset = true)
         js(s, "localStorage.clear()")
         s.close()
-        s = start(reset = true)
-        waitFor(s, "Monthly Budget")
+        return start(reset = true).also { waitFor(it, "Monthly Budget") }
+    }
+
+    private fun yes(s: ActivityScenario<MainActivity>, what: String, code: String) = assertEquals(what, "true", js(s, code))
+
+    /** A new user finds named rows in every section with every amount zero, the app's own font and the bar at the bottom. */
+    @Test
+    fun firstRun() {
+        val s = fresh()
+        yes(s, "every amount is zero", "[...document.querySelectorAll('.amt,.stat-box b,.unit-n')].every(e => e.textContent === '0')")
+        yes(s, "every row has a name and a source", "[...document.querySelectorAll('.name,.g-name,.tag')].every(e => e.textContent.trim())")
+        yes(s, "no empty section", "['extraRows','expenseRows','transferRows','paymentRows','groupsWrap'].every(i => document.getElementById(i).children.length > 0)")
+        yes(s, "Cairo is loaded from the app", "[...document.fonts].some(f => f.status === 'loaded')")
+        yes(s, "the bar fills the bottom", "(() => { const r = document.querySelector('.mobile-tabs').getBoundingClientRect(); return r.left === 0 && Math.abs(r.width - innerWidth) < 1 && Math.abs(r.bottom - innerHeight) < 1; })()")
+        shot("first-en-01-income")
+        tap(s, "العربية"); waitFor(s, "الميزانية الشهرية"); shot("first-ar-01-income")
+        tap(s, "المصروفات"); shot("first-ar-02-expenses")
+        tap(s, "المهام"); shot("first-ar-03-tasks")
+        s.close()
+    }
+
+    /** Deleting a savings row asks, then takes its amount out of the calculations; an expense can be entered by the day. */
+    @Test
+    fun deleteAndDaily() {
+        val s = fresh()
+        yes(s, "sample", "window.mizanSample()")
+        js(s, "document.querySelector('#monthlySavingsColorField > .x').click()")
+        waitFor(s, "leaves the calculations too"); shot("en-05-delete-asks")
+        yes(s, "still there", "document.getElementById('kMonthly').textContent === '2,000'")
+        js(s, "document.getElementById('confirmOk').click()"); Thread.sleep(400)
+        yes(s, "deleted", "document.getElementById('kMonthly').textContent === '0' && document.getElementById('kExp').textContent === '10,500'")
+        tap(s, "Expenses")
+        js(s, "document.querySelectorAll('#expenseRows .paint')[1].click()"); shot("en-06-palette")
+        js(s, "document.querySelector('[data-action=daily]').click()")
+        yes(s, "60 a day is 1,800", "(() => { const r = document.querySelectorAll('#expenseRows .row')[1], n = r.querySelector('.unit-n'); n.textContent = '60'; n.dispatchEvent(new Event('input', { bubbles: true })); n.blur(); return r.querySelector('.amt').textContent === '1,800'; })()")
+        shot("en-07-daily")
+        s.close()
+    }
+
+    @Test
+    fun englishThenArabic() {
+        var s = fresh()
+        yes(s, "sample", "window.mizanSample()")
         waitFor(s, "10,500")
         shot("en-01-income")
 
@@ -86,7 +127,7 @@ class AppUiTest {
 
         tap(s, "العربية"); waitFor(s, "الميزانية الشهرية"); waitFor(s, "صيانة السيارة"); shot("ar-01-tasks")
         tap(s, "المصروفات"); waitFor(s, "المقاضي"); shot("ar-02-expenses")
-        tap(s, "صافي الدخل"); waitFor(s, "الراتب"); shot("ar-03-income")
+        tap(s, "الدخل والادخار"); waitFor(s, "الراتب"); shot("ar-03-income")
         js(s, "window.mizanFlush()")
         s.close()
 
@@ -103,8 +144,7 @@ class AppUiTest {
     /** The app video's screens, taken here so every build has fresh ones. Nothing is saved while they show. */
     @Test
     fun videoScenes() {
-        val s = start(reset = true)
-        waitFor(s, "10,500")
+        val s = fresh()
         for (scene in listOf("income", "savings", "savings-add", "expenses", "support", "transfers", "tasks", "ar-income", "ar-savings", "ar-expenses", "ar-support", "ar-transfers", "ar-tasks")) {
             assertEquals("scene $scene", "true", js(s, "window.mizanDemo(${quote(scene)})"))
             Thread.sleep(800)

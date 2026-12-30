@@ -26,7 +26,7 @@
             transfersH: 'Transfers', transfersDesc: 'Splitting the salary at the start of the month', addTransfer: '+ Transfer',
             billsH: 'Bills', billsDesc: 'Bills you pay by hand', addPayment: '+ Payment',
             tasksH: 'Tasks', tasksDesc: "All of this year's tasks", addGroup: '+ New group', archive: 'Archive',
-            tabsAria: 'Budget sections', tabIncome: 'Income', tabExpenses: 'Expenses', tabTasks: 'Tasks',
+            tabsAria: 'Budget sections', tabIncome: 'Income & Savings', tabExpenses: 'Expenses', tabTasks: 'Tasks',
             saved: 'Saved on this device', savedAt: 'Saved on this device — {time}', backup: 'Backup', import: 'Import',
             clearAll: 'Start empty', langSwitch: 'العربية',
             clearAsk: 'Delete every row and task and start with an empty budget? Make a backup first if you need it.', clearOk: 'Start empty',
@@ -47,6 +47,8 @@
             dragUnit: 'Drag to reorder — tap to colour the name, source, amount or number',
             dragTag: 'Choose the colour of the name, source or amount — drag to reorder',
             dragNoTag: 'Choose the colour of the name or amount — drag to reorder', done: 'Done',
+            deleteSavings: 'Delete “{name}”? Its amount becomes zero and leaves the calculations too.', dailyOn: 'Enter it as a daily amount (× 30)', dailyOff: 'Enter it as a monthly amount',
+            dReserve: 'Reserve', dBonus: 'Bonus', dWork: 'Work',
             unitDaily: 'a day', unitDailyTitle: 'Daily amount — times 30 days',
             deleteDoneItem: 'This item is done. Deleting it now is final and it will not go to the archive. Continue?',
             restore: 'Restore', nItems: '{n} items', totalV: 'Total {v}', archiveEmpty: 'No archived tasks yet.',
@@ -61,7 +63,7 @@
             newGroup: 'New group', newItem: 'New item', margin: 'Margin',
             readFail: 'The file could not be read.', imported: 'Backup restored', exported: 'Backup ready', backupFile: 'Mizan-backup',
             dSide: 'Side income', dMain: 'Main', dBills: 'Bills', dSavingsAcc: 'Savings', dTransfer: 'Transfer',
-            dDaily: 'Daily spending', dGroceries: 'Groceries', dRent: 'Rent', dElectricity: 'Electricity', dInternet: 'Internet',
+            dDaily: 'Daily spend', dGroceries: 'Groceries', dRent: 'Rent', dElectricity: 'Electricity', dInternet: 'Internet',
             dMobile: 'Mobile plan', dSubs: 'Subscriptions',
             dToSavings: 'To savings', dToBills: 'To bills', dToRent: 'For rent', dToMain: 'To spending',
             dPayElectricity: 'Electricity bill', dPayInternet: 'Internet bill', dPayMobile: 'Mobile plan',
@@ -85,7 +87,7 @@
             transfersH: 'الحوالات', transfersDesc: 'توزيع الراتب أول الشهر', addTransfer: '+ حوالة',
             billsH: 'الفواتير', billsDesc: 'جميع الفواتير التي تتطلب الدفع يدويًا', addPayment: '+ دفعة',
             tasksH: 'المهام', tasksDesc: 'جميع مهام السنة الحالية', addGroup: '+ مجموعة جديدة', archive: 'الأرشيف',
-            tabsAria: 'أقسام الميزانية', tabIncome: 'صافي الدخل', tabExpenses: 'المصروفات', tabTasks: 'المهام',
+            tabsAria: 'أقسام الميزانية', tabIncome: 'الدخل والادخار', tabExpenses: 'المصروفات', tabTasks: 'المهام',
             saved: 'محفوظ على الجهاز', savedAt: 'محفوظ على الجهاز — {time}', backup: 'نسخة احتياطية', import: 'استيراد',
             clearAll: 'ابدأ فارغًا', langSwitch: 'English',
             clearAsk: 'حذف كل الخانات والمهام والبدء بميزانية فارغة؟ احفظ نسخة احتياطية أولًا إن احتجتها.', clearOk: 'ابدأ فارغًا',
@@ -106,6 +108,8 @@
             dragUnit: 'اسحب لإعادة الترتيب — اضغط لتلوين الاسم أو المصدر أو المبلغ أو الرقم',
             dragTag: 'اختر لون الاسم أو المصدر أو المبلغ — اسحب لإعادة الترتيب',
             dragNoTag: 'اختر لون الاسم أو المبلغ — اسحب لإعادة الترتيب', done: 'تم',
+            deleteSavings: 'حذف «{name}» يحذف مبلغها من الحسابات أيضًا. هل تريد المتابعة؟', dailyOn: 'إدخاله كمبلغ يومي (× 30)', dailyOff: 'إدخاله كمبلغ شهري',
+            dReserve: 'الاحتياطي', dBonus: 'مكافأة', dWork: 'العمل',
             unitDaily: 'يوميًا', unitDailyTitle: 'المبلغ اليومي — يُضرب في 30 يومًا',
             deleteDoneItem: 'هذا بند مكتمل. حذفه الآن نهائي ولن ينتقل إلى الأرشيف. هل تريد المتابعة؟',
             restore: 'استعادة', nItems: '{n} بنود', totalV: 'المجموع {v}', archiveEmpty: 'لا توجد مهام مؤرشفة حتى الآن.',
@@ -120,7 +124,7 @@
             newGroup: 'مجموعة جديدة', newItem: 'بند جديد', margin: 'الهامش',
             readFail: 'تعذّرت قراءة الملف.', imported: 'استُعيدت النسخة الاحتياطية', exported: 'النسخة الاحتياطية جاهزة', backupFile: 'نسخة-ميزان',
             dSide: 'دخل جانبي', dMain: 'الجاري', dBills: 'الفواتير', dSavingsAcc: 'الادخار', dTransfer: 'تحويل',
-            dDaily: 'المصروف اليومي', dGroceries: 'المقاضي', dRent: 'الإيجار', dElectricity: 'الكهرباء', dInternet: 'الإنترنت',
+            dDaily: 'مصروف يومي', dGroceries: 'المقاضي', dRent: 'الإيجار', dElectricity: 'الكهرباء', dInternet: 'الإنترنت',
             dMobile: 'باقة الجوال', dSubs: 'الاشتراكات',
             dToSavings: 'لـ الادخار', dToBills: 'لـ الفواتير', dToRent: 'لـ الإيجار', dToMain: 'لـ المصروف',
             dPayElectricity: 'فاتورة الكهرباء', dPayInternet: 'فاتورة الإنترنت', dPayMobile: 'باقة الجوال',
@@ -182,31 +186,31 @@
     /* The first transfer row is always the one linked to monthly savings and to ▼ in the surplus row. */
     function isSavingsTransfer(item) { return !!item && !!S && Array.isArray(S.transfers) && S.transfers[0] === item; }
 
-    /* ===== Sample data (every row can be renamed or deleted) ===== */
+    /* ===== The first budget: named rows in every section, every amount zero (all can be renamed or deleted) ===== */
     function defaults() {
         const row = (nameKey, tagKey, amount, extra) => Object.assign({ id: uid(), nameKey, name: '', tagKey, tag: '', amount }, extra || {});
         const item = (nameKey, amount, extra) => Object.assign({ id: uid(), nameKey, name: '', amount, done: false }, extra || {});
         return {
             month: '',
-            salary: 10000,
+            salary: 0,
             salaryName: '',
-            monthlySavings: 2000,
-            extras: [row('dSide', 'dMain', 500)],
+            monthlySavings: 0,
+            extras: [row('dSide', 'dMain', 0)],
             expenses: [
-                row('dDaily', 'dMain', 3000),
-                row('dGroceries', 'dMain', 1500),
-                row('dRent', 'dTransfer', 2000),
-                row('dElectricity', 'dBills', 300),
-                row('dInternet', 'dBills', 250),
-                row('dMobile', 'dBills', 100),
-                row('dSubs', 'dBills', 50),
+                row('dDaily', 'dMain', 0, { unit: 'daily' }),
+                row('dGroceries', 'dMain', 0),
+                row('dRent', 'dTransfer', 0),
+                row('dElectricity', 'dBills', 0),
+                row('dInternet', 'dBills', 0),
+                row('dMobile', 'dBills', 0),
+                row('dSubs', 'dBills', 0),
                 { id: uid(), nameKey: 'margin', name: '', amount: 0, nameColor: '#93a7bd', amountColor: '#93a7bd', kind: 'monthlyMargin' }
             ],
             transfers: [
-                row('dToSavings', 'dSavingsAcc', 2000, { kind: 'savingsTransfer' }),
-                row('dToMain', 'dMain', 4500),
-                row('dToRent', 'dTransfer', 2000),
-                row('dToBills', 'dBills', 700)
+                row('dToSavings', 'dSavingsAcc', 0, { kind: 'savingsTransfer' }),
+                row('dToMain', 'dMain', 0),
+                row('dToRent', 'dTransfer', 0),
+                row('dToBills', 'dBills', 0)
             ],
             payments: [
                 { id: uid(), nameKey: 'dPayElectricity', name: '', tagKey: 'dBills', tag: '' },
@@ -214,35 +218,48 @@
                 { id: uid(), nameKey: 'dPayMobile', name: '', tagKey: 'dBills', tag: '' }
             ],
             groups: [
-                { id: uid(), nameKey: 'dCar', name: '', total: 1000, collapsed: false, sourceLabel: 'savings', items: [
-                    item('dTyres', 600), item('dOil', 200),
-                    item('margin', 200, { kind: 'taskMargin', nameColor: '#93a7bd', amountColor: '#93a7bd' })
+                { id: uid(), nameKey: 'dCar', name: '', total: 0, collapsed: false, sourceLabel: 'savings', items: [
+                    item('dTyres', 0), item('dOil', 0),
+                    item('margin', 0, { kind: 'taskMargin', nameColor: '#93a7bd', amountColor: '#93a7bd' })
                 ]},
-                { id: uid(), nameKey: 'dHome', name: '', total: 1500, collapsed: true, sourceLabel: 'margin', items: [
-                    item('dDesk', 700), item('dLamp', 300),
-                    item('margin', 500, { kind: 'taskMargin', nameColor: '#93a7bd', amountColor: '#93a7bd' })
+                { id: uid(), nameKey: 'dHome', name: '', total: 0, collapsed: true, sourceLabel: 'margin', items: [
+                    item('dDesk', 0), item('dLamp', 0),
+                    item('margin', 0, { kind: 'taskMargin', nameColor: '#93a7bd', amountColor: '#93a7bd' })
                 ]},
-                { id: uid(), nameKey: 'dTrip', name: '', total: 3000, collapsed: true, sourceLabel: 'surplus', items: [
-                    item('dTickets', 1800), item('dHotel', 1200)
+                { id: uid(), nameKey: 'dTrip', name: '', total: 0, collapsed: true, sourceLabel: 'surplus', items: [
+                    item('dTickets', 0), item('dHotel', 0)
                 ]}
             ],
-            savings: 10000,
+            savings: 0,
             surplus: 0,
             marginSurplus: 0,
             marginSend: null,
             monthStart: 1,
             overrideHistory: [],
             surplusSource: '',
+            surplusSourceKey: 'dReserve',
             advance: 0,
             usedFlow: {},
-            savingsRows: [],
-            savingsLayout: defaultSavingsLayout(),
+            savingsRows: [{ id: 'bonus', nameKey: 'dBonus', name: '', tagKey: 'dWork', tag: '', amount: 0 }],
+            savingsLayout: [['surplus', 'bonus'], ['advance'], ['monthlySavings', 'tasksLeft'], ['savings']],
             savingsHidden: [],
             surplusUsedName: '',
             fieldColors: { salary: {}, monthlySavings: {}, savings: {}, tasksLeft: {}, surplus: {}, advance: {}, surplusUsed: {} },
             usedFlowV2: true,
             taskArchive: []
         };
+    }
+
+    /* The same budget with amounts, for the app's tests and pictures only. */
+    const SAMPLE = { dSide: 500, dDaily: 3000, dGroceries: 1500, dRent: 2000, dElectricity: 300, dInternet: 250, dMobile: 100, dSubs: 50,
+        dTyres: 600, dOil: 200, dDesk: 700, dLamp: 300, dTickets: 1800, dHotel: 1200 };
+    function sampleState() {
+        const s = defaults();
+        s.salary = 10000; s.monthlySavings = 2000; s.savings = 10000;
+        const fill = o => { if (SAMPLE[o.nameKey]) o.amount = SAMPLE[o.nameKey]; };
+        s.extras.forEach(fill); s.expenses.forEach(fill);
+        s.groups.forEach((g, i) => { g.total = [1000, 1500, 3000][i]; g.items.forEach(fill); });
+        return s;
     }
 
     /* The savings section: four parts, fixed rows and rows the user adds, moved between parts by dragging their dot. */
@@ -271,6 +288,8 @@
             const src = Array.isArray(s.savingsLayout) && Array.isArray(s.savingsLayout[i]) ? s.savingsLayout[i] : [];
             return src.filter(k => valid.has(k) && !seen.has(k) && seen.add(k));
         });
+        /* 1.2 hid a deleted row but kept counting its amount: such a row comes back, so nothing is counted unseen. */
+        s.savingsHidden = s.savingsHidden.filter(k => !((k === 'monthlySavings' || k === 'savings') && Number(s[k])));
         const hidden = new Set(s.savingsHidden);
         defaultSavingsLayout().forEach((keys, i) => keys.forEach(k => { if (!seen.has(k) && !hidden.has(k)) { layout[i].push(k); seen.add(k); } }));
         s.savingsHidden = [...hidden].filter(k => SV_STATIC[k] && !seen.has(k));
@@ -281,6 +300,7 @@
     function emptyState() {
         const s = defaults();
         s.salary = 0; s.monthlySavings = 0; s.savings = 0;
+        s.surplusSourceKey = ''; s.savingsRows = []; s.savingsLayout = defaultSavingsLayout();
         s.extras = []; s.transfers = []; s.payments = []; s.groups = [];
         s.expenses = s.expenses.filter(e => e.kind === 'monthlyMargin');
         s.transfers.push({ id: uid(), nameKey: 'dToSavings', name: '', tagKey: '', tag: '', amount: 0, kind: 'savingsTransfer' });
@@ -302,6 +322,7 @@
         s.overrideHistory = (Array.isArray(s.overrideHistory) ? s.overrideHistory : []).filter(r => r && typeof r.id === 'string' && typeof r.month === 'string' && isFinite(r.base) && isFinite(r.override));
         s.savings = Number(s.savings) || 0;
         if (typeof s.surplusSource !== 'string') s.surplusSource = '';
+        if (s.surplusSource) delete s.surplusSourceKey;
         if (typeof s.surplusUsedName !== 'string') s.surplusUsedName = '';
         if (typeof s.salaryName !== 'string') s.salaryName = '';
         if (typeof s.month !== 'string') s.month = '';
@@ -655,7 +676,7 @@
         const hasSource = !!rowEl.querySelector('.tag-wrap');
         const hasAmount = !!opts.amt;
         const hasUnit = !!rowEl.querySelector('.unit-n');
-        const canOverride = !!opts.override && !rowEl.classList.contains('computed') && !hasUnit;
+        const canOverride = !!opts.override && !rowEl.classList.contains('computed');
         paletteTarget = { obj, rowEl, hasSource, hasAmount, hasUnit, rerender };
         palette.querySelector('[data-target="unit"]').hidden = !hasUnit;
         const sourceButton = palette.querySelector('[data-target="source"]');
@@ -666,6 +687,10 @@
         amountButton.disabled = !hasAmount;
         amountButton.title = hasAmount ? t('amountOnly') : t('noAmount');
         $('paletteActions').hidden = !canOverride;
+        overrideButton.hidden = hasUnit;
+        const dailyButton = palette.querySelector('[data-action="daily"]');
+        dailyButton.hidden = obj.override != null;
+        dailyButton.textContent = hasUnit ? t('dailyOff') : t('dailyOn');
         overrideButton.textContent = obj.override == null ? t('override') : t('overrideOff');
         overrideButton.title = obj.override == null ? t('overrideTitle') : t('overrideOffTitle');
         setPaletteMode(hasAmount ? 'amount' : (hasSource ? 'source' : 'name'));
@@ -687,6 +712,15 @@
             if (entering) obj.override = obj.amount || 0; else delete obj.override;
             hidePalette(); rerender(); recompute(); save();
             if (entering) { const nf = document.querySelector('[data-id="' + rowId + '"] .override-amt'); if (nf) nf.focus(); }
+            return;
+        }
+        if (b.dataset.action === 'daily') {
+            const { obj, rerender } = paletteTarget;
+            if (!rerender) return;
+            const on = obj.unit !== 'daily';
+            if (on) obj.unit = 'daily'; else { delete obj.unit; delete obj.unitColor; }
+            hidePalette(); rerender(); recompute(); save();
+            if (on) { const n = document.querySelector('[data-id="' + obj.id + '"] .unit-n'); if (n) n.focus(); }
             return;
         }
         if (b.dataset.target) { setPaletteMode(b.dataset.target); return; }
@@ -849,7 +883,7 @@
             '<span class="name"' + (fullComputed ? '' : ' contenteditable="plaintext-only"') + '>' + esc(nameOf(o)) + '</span>' +
             (opts.amountBeforeSource ? amtCell : '') +
             (hasTag ? '<span class="tag-wrap">(<span class="tag" contenteditable="plaintext-only" data-placeholder="' + esc(t('source')) + '">' + esc(tagOf(o)) + '</span>)</span>' : '') +
-            (unit ? '<span class="unit-wrap" title="' + esc(unit.title) + '">[<span class="unit-n" contenteditable="plaintext-only">' + unitValue(o, unit) + '</span><span class="unit-l">' + esc(unit.label) + '</span>]</span>' : '') +
+            (unit ? '<span class="unit-wrap" title="' + esc(unit.title) + '">[<span class="unit-n" contenteditable="plaintext-only" inputmode="decimal" enterkeyhint="done">' + unitValue(o, unit) + '</span><span class="unit-l">' + esc(unit.label) + '</span>]</span>' : '') +
             struckAmtCell + sendCell + (opts.amountBeforeSource ? '' : amtCell) +
             '</div>';
     }
@@ -883,7 +917,7 @@
         });
         const paintBtn = rowEl.querySelector('.paint');
         enableDrag(paintBtn, rowEl, rowEl.parentElement, () => list, () => openPalette(paintBtn, o, rowEl, opts, rerender),
-            opts.monthlyMargin ? current => { current.sort((a, b) => Number(isMonthlyMargin(a)) - Number(isMonthlyMargin(b))); rerender(); } : null);
+            opts.monthlyMargin ? current => { current.sort((a, b) => Number(isMonthlyMargin(a)) - Number(isMonthlyMargin(b))); rerender(); } : (opts.transferLink ? () => { recompute(); rerender(); } : null));
         const nameEl = rowEl.querySelector('.name');
         bindRowText(nameEl, o, 'name');
         nameEl.addEventListener('input', () => {
@@ -1126,14 +1160,15 @@
             '<button class="x" type="button" aria-label="' + esc(t('removeRow')) + '">×</button>' +
             '<button class="paint" type="button"><span class="dot"></span></button>' +
             '<span class="name" contenteditable="plaintext-only">' + esc(nameOf(r)) + '</span>' +
-            '<span class="tag-wrap">(<span class="tag" contenteditable="plaintext-only" data-placeholder="' + esc(t('source')) + '">' + esc(r.tag) + '</span>)</span>' +
+            '<span class="tag-wrap">(<span class="tag" contenteditable="plaintext-only" data-placeholder="' + esc(t('source')) + '">' + esc(tagOf(r)) + '</span>)</span>' +
             '<span class="amt" contenteditable="plaintext-only">' + fmt(r.amount || 0) + '</span>' +
             '</div>';
     }
     function bindSavingsRow(el, r) {
         el.querySelector('.x').addEventListener('click', () => deleteSavingsRow(r.id));
-        bindText(el.querySelector('.name'), v => { r.name = v; delete r.nameKey; });
-        bindText(el.querySelector('.tag'), v => { r.tag = v; });
+        bindRowText(el.querySelector('.name'), r, 'name');
+        el.querySelector('.name').addEventListener('blur', () => relinkSavingsRow(r));
+        bindRowText(el.querySelector('.tag'), r, 'tag');
         const amt = el.querySelector('.amt');
         bindAmt(amt, () => r.amount, v => { r.amount = Math.max(0, v); });
         blockNegativeInput(amt);
@@ -1141,21 +1176,36 @@
         const paint = el.querySelector('.paint');
         paint.addEventListener('click', () => { if (Date.now() - svDragEnd < 400) return; openPalette(paint, r, el, { amt: true }, renderSavings); });
     }
-    /* The last row of a part cannot be removed. A fixed row is hidden (the surplus becomes 0) and comes back from «+ Savings row». */
-    function deleteSavingsRow(key) {
+    /* Deleting is final and the row's amount goes with it; the last row of a part cannot be removed.
+       savingsHidden only remembers the deleted fixed rows, so normalize does not add them back. */
+    const SV_LINKED = { monthlySavings: 'monthlySavings', tasksLeft: 'kTasksLeft', savings: 'kSavings' };
+    async function deleteSavingsRow(key) {
+        const last = () => { const keys = S.savingsLayout.find(k => k.includes(key)); return !keys || keys.length <= 1; };
+        if (last()) return;
+        if ((key === 'monthlySavings' || key === 'savings') && S[key] && !await ask(t('deleteSavings', { name: t(SV_LINKED[key]) }), { okText: t('deleteOk') })) return;
+        if (last()) return;
         const keys = S.savingsLayout.find(k => k.includes(key));
-        if (!keys || keys.length <= 1) return;
         keys.splice(keys.indexOf(key), 1);
         if (SV_STATIC[key]) {
-            if (key === 'surplus') S.surplus = 0;
+            if (key !== 'tasksLeft') S[key] = 0;
             if (!S.savingsHidden.includes(key)) S.savingsHidden.push(key);
         } else S.savingsRows = S.savingsRows.filter(x => x.id !== key);
         renderAll(); save();
     }
+    /* A new row given the name of a deleted calculated row becomes that row again, linked to the calculations. */
+    function relinkSavingsRow(r) {
+        const name = normName(nameOf(r));
+        const key = S.savingsHidden.find(k => SV_LINKED[k] && Object.keys(T).some(l => normName(T[l][SV_LINKED[k]]) === name));
+        const keys = S.savingsLayout.find(k => k.includes(r.id));
+        if (!key || !keys) return;
+        keys[keys.indexOf(r.id)] = key;
+        if (key !== 'tasksLeft') S[key] = r.amount || 0;
+        S.savingsHidden = S.savingsHidden.filter(k => k !== key);
+        S.savingsRows = S.savingsRows.filter(x => x !== r);
+        renderAll(); save();
+    }
     function renderSvPick() {
-        const names = { surplus: t('surplus'), advance: t('advance'), monthlySavings: t('monthlySavings'), tasksLeft: t('kTasksLeft'), savings: t('kSavings') };
-        $('svPick').innerHTML = ['secSurplus', 'secAdvance', 'secMonthly', 'secBalance'].map((n, i) => '<button type="button" data-sec="' + i + '">' + esc(t(n)) + '</button>').join('') +
-            S.savingsHidden.map(k => '<button type="button" data-restore="' + k + '">↺ ' + esc(names[k] || k) + '</button>').join('');
+        $('svPick').innerHTML = ['secSurplus', 'secAdvance', 'secMonthly', 'secBalance'].map((n, i) => '<button type="button" data-sec="' + i + '">' + esc(t(n)) + '</button>').join('');
     }
     function renderSavings() {
         const block = $('savingsBlock');
@@ -1212,16 +1262,6 @@
     }
     $('btnAddSaving').addEventListener('click', () => { $('svPick').hidden = !$('svPick').hidden; });
     $('svPick').addEventListener('click', e => {
-        const back = e.target.closest('[data-restore]');
-        if (back) {
-            const key = back.dataset.restore;
-            S.savingsHidden = S.savingsHidden.filter(k => k !== key);
-            const i = defaultSavingsLayout().findIndex(keys => keys.includes(key));
-            S.savingsLayout[i < 0 ? 0 : i].push(key);
-            $('svPick').hidden = true;
-            renderSavings(); recompute(); save();
-            return;
-        }
         const b = e.target.closest('[data-sec]');
         if (!b) return;
         const i = Number(b.dataset.sec);
@@ -1290,7 +1330,7 @@
         $('salaryAmt').textContent = fmt(S.salary);
         $('monthlySavingsAmt').textContent = fmt(S.monthlySavings);
         $('savingsAmt').textContent = fmt(savingsBalance());
-        $('surplusSource').textContent = S.surplusSource;
+        $('surplusSource').textContent = S.surplusSourceKey ? t(S.surplusSourceKey) : S.surplusSource;
         $('surplusUsedName').textContent = S.surplusUsedName || t('surplusUsed');
         $('surplusAmt').textContent = fmt(S.surplus || 0);
         $('advanceAmt').textContent = fmt(S.advance || 0);
@@ -1337,7 +1377,7 @@
     bindAmt($('salaryAmt'), () => S.salary, v => { S.salary = v; });
     bindAmt($('monthlySavingsAmt'), () => S.monthlySavings, v => { S.monthlySavings = v; });
     bindAmt($('savingsAmt'), () => savingsBalance(), v => { S.savings = roundMoney(v - usedFlowTotals().down); });
-    bindText($('surplusSource'), v => { S.surplusSource = v; });
+    bindText($('surplusSource'), v => { S.surplusSource = v; delete S.surplusSourceKey; });
     bindAmt($('surplusAmt'), () => S.surplus, v => { S.surplus = Math.max(0, v); });
     bindAmt($('advanceAmt'), () => S.advance, v => { S.advance = Math.max(0, v); });
     bindText($('surplusUsedName'), v => { S.surplusUsedName = v.trim() === t('surplusUsed') ? '' : v; });
@@ -1400,10 +1440,12 @@
     const columns = Array.from(document.querySelectorAll('.layout > .col'));
     const tabs = Array.from(document.querySelectorAll('[data-mobile-tab]'));
     columns[0].classList.add('mobile-active');
+    /* On a phone only .page scrolls; on a wide screen the window does. */
+    const scroller = () => { const p = document.querySelector('.page'); return getComputedStyle(p).display === 'contents' ? document.scrollingElement : p; };
     function showTab(index) {
         columns.forEach((col, i) => col.classList.toggle('mobile-active', i === index));
         tabs.forEach((tab, i) => { tab.classList.toggle('active', i === index); tab.setAttribute('aria-selected', String(i === index)); });
-        scrollTo({ top: 0, behavior: 'smooth' });
+        scroller().scrollTo({ top: 0, behavior: 'smooth' });
     }
     tabs.forEach(tab => tab.addEventListener('click', () => showTab(Number(tab.dataset.mobileTab) || 0)));
     window.mizanShowTab = showTab;
@@ -1420,11 +1462,12 @@
         if (!place) return false;
         demoMode = true;
         LANG = ar ? 'ar' : 'en';
-        S = defaults();
+        S = sampleState();
         S.surplus = 1200;
         S.surplusSource = ar ? 'الاحتياطي' : 'Reserve';
         S.savingsRows = [{ id: 'demoBonus', name: ar ? 'مكافأة نهاية العام' : 'Year-end bonus', tag: ar ? 'العمل' : 'Work', amount: 800 }];
-        S.savingsLayout[0].push('demoBonus');
+        S.savingsLayout[0] = ['surplus', 'demoBonus'];
+        delete S.surplusSourceKey;
         S.usedFlow = { upOn: true, up: 300, downOn: true, down: 500 };
         S.marginSend = { month: cycleKey(new Date()), on: true, amount: 200 };
         S.marginSurplus = 200;
@@ -1439,22 +1482,25 @@
         // The tab switch without showTab's smooth scroll, which would land after the scroll below.
         columns.forEach((col, i) => col.classList.toggle('mobile-active', i === place[0]));
         tabs.forEach((tab, i) => { tab.classList.toggle('active', i === place[0]); tab.setAttribute('aria-selected', String(i === place[0])); });
-        scrollTo({ top: 0, behavior: 'instant' });
+        scroller().scrollTo({ top: 0, behavior: 'instant' });
         if (key === 'savings-add') $('svPick').hidden = false;
         const el = place[1] && $(place[1]);
         if (el) {
             const strip = document.querySelector('.stats-strip');
             const sticky = strip && getComputedStyle(strip).position === 'sticky' ? strip.offsetHeight : 0;
             const lift = key === 'support' ? Math.round(innerHeight * 0.55) : 14;
-            scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - sticky - lift), behavior: 'instant' });
+            scroller().scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scroller().scrollTop - sticky - lift), behavior: 'instant' });
         }
         return true;
     }
     window.mizanDemo = mizanDemo;
+    /* The tests' starting point: the first budget with amounts, saved like a real one. */
+    window.mizanSample = () => { S = normalize(sampleState()); renderAll(); resetUndo(); persist(); return true; };
 
     applyLang();
     renderAll();
     resetUndo();
-    if (window.MIZAN_DEMO) mizanDemo(window.MIZAN_DEMO);
+    if (window.MIZAN_SAMPLE) window.mizanSample();
+    else if (window.MIZAN_DEMO) mizanDemo(window.MIZAN_DEMO);
     else if (!saved) persist();
 })();
