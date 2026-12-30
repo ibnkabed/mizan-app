@@ -37,7 +37,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 2 + commitCount     // the base is never lowered
-        versionName = "1.3"
+        versionName = "1.3.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -56,6 +56,10 @@ android {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {

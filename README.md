@@ -32,7 +32,7 @@ Mizan works fully in **English** or fully in **Arabic**: one tap on the language
 
 ## Privacy
 
-Mizan has no network access of its own and sends nothing anywhere. Your budget is saved inside the app on your phone; a backup file leaves the phone only when you save or share it yourself.
+Mizan has no network access of its own and sends nothing anywhere; its Support link opens in your browser. Your budget is saved inside the app on your phone; a backup file leaves the phone only when you save or share it yourself.
 
 The full policy, in English and Arabic: [PRIVACY.md](PRIVACY.md).
 
@@ -44,6 +44,10 @@ The app is one page in [`web/`](web) (HTML, CSS and JavaScript, no library; the 
 - **Android:** [`android/`](android), Kotlin and WebView (Gradle). GitHub Actions builds it and runs the UI test in the Android emulator ([`android.yml`](.github/workflows/android.yml)).
 
 To try the page in a browser, open `web/index.html`; it then saves in the browser's own storage.
+
+## Support
+
+A problem or a question? Write on the [support page](https://ibnkabed-support.pages.dev/?app=mizan&lang=en), or choose Support in the app.
 
 ## License
 

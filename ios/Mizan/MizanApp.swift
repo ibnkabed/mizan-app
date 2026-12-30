@@ -46,7 +46,8 @@ final class BudgetStore {
     /// `window.MIZAN_SAVED = "<the saved JSON>"`, run before the page's own script.
     func savedStateScript() -> WKUserScript {
         let literal = (try? String(data: JSONEncoder().encode(load()), encoding: .utf8)) ?? "\"\""
-        return WKUserScript(source: "window.MIZAN_SAVED = \(literal);", injectionTime: .atDocumentStart, forMainFrameOnly: true)
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        return WKUserScript(source: "window.MIZAN_SAVED = \(literal); window.MIZAN_VERSION = \"\(version)\";", injectionTime: .atDocumentStart, forMainFrameOnly: true)
     }
 
     func save(_ text: String) {

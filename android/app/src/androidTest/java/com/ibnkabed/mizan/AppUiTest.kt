@@ -79,10 +79,13 @@ class AppUiTest {
         yes(s, "no empty section", "['extraRows','expenseRows','transferRows','paymentRows','groupsWrap'].every(i => document.getElementById(i).children.length > 0)")
         yes(s, "Cairo is loaded from the app", "[...document.fonts].some(f => f.status === 'loaded')")
         yes(s, "the bar fills the bottom", "(() => { const r = document.querySelector('.mobile-tabs').getBoundingClientRect(); return r.left === 0 && Math.abs(r.width - innerWidth) < 1 && Math.abs(r.bottom - innerHeight) < 1; })()")
+        yes(s, "the support link", "(() => { const a = document.getElementById('supportLink'); return a.textContent.trim() === 'Support' && a.href === 'https://ibnkabed-support.pages.dev/?app=mizan&v=${BuildConfig.VERSION_NAME}&os=android&lang=en'; })()")
         shot("first-en-01-income")
         tap(s, "العربية"); waitFor(s, "الميزانية الشهرية"); shot("first-ar-01-income")
         tap(s, "المصروفات"); shot("first-ar-02-expenses")
         tap(s, "المهام"); shot("first-ar-03-tasks")
+        yes(s, "the support link", "(() => { const a = document.getElementById('supportLink'); return a.textContent.trim() === 'الدعم الفني' && a.href === 'https://ibnkabed-support.pages.dev/?app=mizan&v=${BuildConfig.VERSION_NAME}&os=android&lang=ar'; })()")
+        js(s, "document.getElementById('supportLink').scrollIntoView()"); shot("first-ar-04-support")
         s.close()
     }
 

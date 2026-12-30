@@ -27,7 +27,7 @@
             billsH: 'Bills', billsDesc: 'Bills you pay by hand', addPayment: '+ Payment',
             tasksH: 'Tasks', tasksDesc: "All of this year's tasks", addGroup: '+ New group', archive: 'Archive',
             tabsAria: 'Budget sections', tabIncome: 'Income & Savings', tabExpenses: 'Expenses', tabTasks: 'Tasks',
-            saved: 'Saved on this device', savedAt: 'Saved on this device — {time}', backup: 'Backup', import: 'Import',
+            saved: 'Saved on this device', savedAt: 'Saved on this device — {time}', backup: 'Backup', supportPage: 'Support', import: 'Import',
             clearAll: 'Start empty', langSwitch: 'العربية',
             clearAsk: 'Delete every row and task and start with an empty budget? Make a backup first if you need it.', clearOk: 'Start empty',
             archiveTitle: 'Archive of completed tasks', archiveText: 'Kept with your budget data and can be restored anytime.', close: 'Close',
@@ -88,7 +88,7 @@
             billsH: 'الفواتير', billsDesc: 'جميع الفواتير التي تتطلب الدفع يدويًا', addPayment: '+ دفعة',
             tasksH: 'المهام', tasksDesc: 'جميع مهام السنة الحالية', addGroup: '+ مجموعة جديدة', archive: 'الأرشيف',
             tabsAria: 'أقسام الميزانية', tabIncome: 'الدخل والادخار', tabExpenses: 'المصروفات', tabTasks: 'المهام',
-            saved: 'محفوظ على الجهاز', savedAt: 'محفوظ على الجهاز — {time}', backup: 'نسخة احتياطية', import: 'استيراد',
+            saved: 'محفوظ على الجهاز', savedAt: 'محفوظ على الجهاز — {time}', backup: 'نسخة احتياطية', supportPage: 'الدعم الفني', import: 'استيراد',
             clearAll: 'ابدأ فارغًا', langSwitch: 'English',
             clearAsk: 'حذف كل الخانات والمهام والبدء بميزانية فارغة؟ احفظ نسخة احتياطية أولًا إن احتجتها.', clearOk: 'ابدأ فارغًا',
             archiveTitle: 'أرشيف المهام المكتملة', archiveText: 'محفوظ ضمن بيانات الميزانية ويمكن استعادته عند الحاجة.', close: 'إغلاق',
@@ -1142,6 +1142,10 @@
         document.documentElement.lang = LANG;
         document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
         document.title = LANG === 'ar' ? 'ميزان' : 'Mizan';
+        /* The support page learns the app, its version (from the shell), the system and the language, nothing else. */
+        const android = window.MizanAndroid, v = android && android.version ? android.version() : window.MIZAN_VERSION || '';
+        const os = android && android.system ? android.system() : 'ios';
+        $('supportLink').href = 'https://ibnkabed-support.pages.dev/?app=mizan&v=' + encodeURIComponent(v) + '&os=' + os + '&lang=' + LANG;
         document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
         document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
         document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });

@@ -53,6 +53,7 @@ final class MizanUITests: XCTestCase {
         button("المهام").tap()
         XCTAssertTrue(text("صيانة السيارة"))
         shot("first-ar-04-tasks")
+        XCTAssertTrue(app.webViews.links["الدعم الفني"].firstMatch.exists, "the support link")
     }
 
     func test1_EnglishThenArabic() {

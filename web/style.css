@@ -320,6 +320,9 @@ dialog::backdrop{background:rgba(3,7,9,.78);backdrop-filter:blur(3px)}
 /* Mizan (public edition): language switch, copyright, safe areas */
 .lang-btn{position:absolute;top:16px;inset-inline-start:20px;z-index:3;min-width:72px;height:38px;border:1px solid rgba(210,221,216,.18);border-radius:11px;background:rgba(255,255,255,.055);color:var(--text);font-family:inherit;font-size:13px;font-weight:800;padding:0 12px;cursor:pointer}
 .lang-btn:hover{background:rgba(120,152,142,.16);border-color:rgba(120,152,142,.48)}
+footer .support{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 0;color:var(--muted);font-size:12.5px;font-weight:800;text-decoration:none}
+footer .support:hover{color:var(--sand)}
+footer .support svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 footer .copyright{flex-basis:100%;font-size:11px;opacity:.6}
 header{padding-top:calc(16px + env(safe-area-inset-top))}
 @media(max-width:600px){

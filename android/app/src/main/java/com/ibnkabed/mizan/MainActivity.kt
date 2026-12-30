@@ -6,8 +6,10 @@
 package com.ibnkabed.mizan
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
@@ -46,6 +48,10 @@ class MainActivity : ComponentActivity() {
     inner class Bridge {
         @JavascriptInterface fun load(): String = if (stateFile.exists()) stateFile.readText() else ""
 
+        @JavascriptInterface fun version(): String = BuildConfig.VERSION_NAME
+
+        @JavascriptInterface fun system(): String = if (Build.MANUFACTURER.equals("HUAWEI", true)) "huawei" else "android"
+
         @JavascriptInterface fun save(text: String) {
             val tmp = File(filesDir, "state.json.tmp")
             tmp.writeText(text)
@@ -77,9 +83,12 @@ class MainActivity : ComponentActivity() {
             settings.allowContentAccess = true
             addJavascriptInterface(Bridge(), "MizanAndroid")
             webViewClient = object : WebViewClient() {
-                // The page is local: nothing else loads inside the app.
-                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
-                    request.url.scheme != "file"
+                // The page is local: nothing else loads inside the app. Its one link, the support page, opens in the browser.
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    if (request.url.scheme == "file") return false
+                    if (request.url.scheme == "https") runCatching { startActivity(Intent(Intent.ACTION_VIEW, request.url)) }
+                    return true
+                }
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
